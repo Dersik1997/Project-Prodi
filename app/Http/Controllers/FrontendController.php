@@ -1,0 +1,528 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AdmissionInquiry;
+use App\Models\AlumniProfile;
+use App\Models\Category;
+use App\Models\ContactMessage;
+use App\Models\Curriculum;
+use App\Models\Document;
+use App\Models\Event;
+use App\Models\Facility;
+use App\Models\Faq;
+use App\Models\HeroSlide;
+use App\Models\Lecturer;
+use App\Models\Post;
+use App\Models\PostComment;
+use App\Models\ProdiProfile;
+use App\Models\Program;
+use App\Models\Research;
+use App\Models\TuitionPackage;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+class FrontendController extends Controller
+{
+    public function index(): View
+    {
+        return view('frontend.home', [
+            'slides' => HeroSlide::where('is_active', true)->orderBy('sort_order')->get(),
+            'programs' => Program::where('is_active', true)->orderBy('sort_order')->get(),
+            'facilities' => Facility::where('is_active', true)->orderBy('sort_order')->limit(3)->get(),
+            'stories' => AlumniProfile::where('is_active', true)->orderByDesc('is_featured')->latest()->get(),
+            'events' => Event::where('status', '!=', 'draft')->orderByDesc('event_date')->limit(3)->get(),
+            'faqs' => Faq::where('is_active', true)->orderBy('sort_order')->limit(6)->get(),
+            'posts' => Post::with('category')->withCount('approvedComments')->where('status', 'published')->latest('published_at')->limit(3)->get(),
+            'lecturersCount' => Lecturer::where('is_active', true)->count(),
+            'researchesCount' => Research::where('status', '!=', 'draft')->count(),
+        ]);
+    }
+
+    public function about(): View
+    {
+        return view('frontend.about', [
+            'testimonials' => AlumniProfile::where('is_active', true)->latest()->get(),
+            'lecturers' => Lecturer::where('is_active', true)->orderBy('sort_order')->limit(4)->get(),
+            'facilities' => Facility::where('is_active', true)->orderBy('sort_order')->limit(3)->get(),
+        ]);
+    }
+
+    public function lecturers(Request $request): View
+    {
+        $lecturers = Lecturer::query()
+            ->where('is_active', true)
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $term = '%' . trim($request->q) . '%';
+                $q->where(fn ($sub) => $sub
+                    ->where('name', 'like', $term)
+                    ->orWhere('expertise', 'like', $term)
+                    ->orWhere('structural_position', 'like', $term));
+            })
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        return view('frontend.lecturers', compact('lecturers'));
+    }
+
+    public function lecturerShow(string $slug): View
+    {
+        $lecturer = Lecturer::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        $courses = Curriculum::where('lecturer_id', $lecturer->id)->where('is_active', true)->orderBy('semester')->get();
+        $researches = Research::where('lecturer_id', $lecturer->id)->where('status', '!=', 'draft')->orderByDesc('year')->get();
+        $otherLecturers = Lecturer::where('is_active', true)->where('id', '!=', $lecturer->id)->orderBy('sort_order')->limit(4)->get();
+
+        return view('frontend.lecturer-detail', compact('lecturer', 'courses', 'researches', 'otherLecturers'));
+    }
+
+    public function organization(): View
+    {
+        $structuralLecturers = Lecturer::where('is_active', true)->where('is_structural', true)->orderBy('sort_order')->get();
+        $labs = Facility::where('is_active', true)->where('category', 'Laboratorium')->orderBy('sort_order')->get();
+        $programs = Program::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('frontend.organization', compact('structuralLecturers', 'labs', 'programs'));
+    }
+
+    public function programs(): View
+    {
+        $programs = Program::where('is_active', true)->withCount('curriculums')->orderBy('sort_order')->get();
+        $faqs = Faq::where('is_active', true)->orderBy('sort_order')->limit(4)->get();
+
+        return view('frontend.programs', compact('programs', 'faqs'));
+    }
+
+    public function programShow(string $slug): View
+    {
+        $program = Program::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        $courses = Curriculum::where('program_id', $program->id)->where('is_active', true)->with('lecturer')->orderBy('semester')->get();
+        $allPrograms = Program::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('frontend.program-detail', compact('program', 'courses', 'allPrograms'));
+    }
+
+    public function curriculum(Request $request): View
+    {
+        $courses = Curriculum::query()
+            ->where('is_active', true)
+            ->with(['lecturer', 'program'])
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $term = '%' . trim($request->q) . '%';
+                $q->where(fn ($sub) => $sub->where('code', 'like', $term)->orWhere('name', 'like', $term));
+            })
+            ->when($request->filled('category'), fn ($q) => $q->where('category', $request->category))
+            ->orderBy('semester')
+            ->orderBy('code')
+            ->get();
+
+        $groupedBySemester = $courses->groupBy('semester');
+        $programs = Program::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('frontend.curriculum', compact('courses', 'groupedBySemester', 'programs'));
+    }
+
+    public function researches(Request $request): View
+    {
+        $researches = Research::query()
+            ->with('lecturer')
+            ->where('status', '!=', 'draft')
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $term = '%' . trim($request->q) . '%';
+                $q->where(fn ($sub) => $sub
+                    ->where('title', 'like', $term)
+                    ->orWhere('lead_researcher', 'like', $term)
+                    ->orWhere('journal_name', 'like', $term));
+            })
+            ->when($request->filled('category'), fn ($q) => $q->where('category', $request->category))
+            ->orderByDesc('year')
+            ->latest()
+            ->paginate(9)
+            ->withQueryString();
+
+        $posts = Post::with('category')->where('status', 'published')->latest('published_at')->limit(3)->get();
+
+        return view('frontend.researches', compact('researches', 'posts'));
+    }
+
+    public function researchShow(string $slug): View
+    {
+        $research = Research::with('lecturer')->where('slug', $slug)->where('status', '!=', 'draft')->firstOrFail();
+        $related = Research::where('status', '!=', 'draft')->where('id', '!=', $research->id)->orderByDesc('year')->limit(3)->get();
+
+        return view('frontend.research-detail', compact('research', 'related'));
+    }
+
+    public function events(Request $request): View
+    {
+        return $this->renderEventsPage($request, null);
+    }
+
+    public function pengabdian(Request $request): View
+    {
+        return $this->renderEventsPage($request, 'pengabdian');
+    }
+
+    private function renderEventsPage(Request $request, ?string $forcedType): View
+    {
+        $activeType = $forcedType ?: $request->input('type');
+
+        $events = Event::query()
+            ->where('status', '!=', 'draft')
+            ->when($activeType, fn ($q) => $q->where('type', $activeType))
+            ->when($request->filled('q'), fn ($q) => $q->where('title', 'like', '%' . trim($request->q) . '%'))
+            ->orderByDesc('event_date')
+            ->paginate(8)
+            ->withQueryString();
+
+        return view('frontend.events', [
+            'events' => $events,
+            'activeType' => $activeType,
+            'isPengabdianPage' => $forcedType === 'pengabdian',
+        ]);
+    }
+
+    public function eventShow(string $slug): View
+    {
+        $event = Event::where('slug', $slug)->where('status', '!=', 'draft')->firstOrFail();
+        $relatedEvents = Event::where('status', '!=', 'draft')->where('id', '!=', $event->id)->orderByDesc('event_date')->limit(3)->get();
+
+        return view('frontend.event-detail', compact('event', 'relatedEvents'));
+    }
+
+    public function posts(Request $request): View
+    {
+        $posts = Post::query()
+            ->with('category')
+            ->withCount('approvedComments')
+            ->where('status', 'published')
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $term = '%' . trim($request->q) . '%';
+                $q->where(fn ($sub) => $sub
+                    ->where('title', 'like', $term)
+                    ->orWhere('excerpt', 'like', $term)
+                    ->orWhere('tags', 'like', $term));
+            })
+            ->when($request->filled('kategori'), function ($q) use ($request) {
+                $q->whereHas('category', fn ($cat) => $cat->where('slug', $request->kategori));
+            })
+            ->when($request->filled('tag'), fn ($q) => $q->where('tags', 'like', '%' . trim($request->tag) . '%'))
+            ->latest('published_at')
+            ->paginate(6)
+            ->withQueryString();
+
+        $categories = Category::withCount(['posts' => fn ($q) => $q->where('status', 'published')])->orderBy('sort_order')->get();
+        $recentPosts = Post::where('status', 'published')->latest('published_at')->limit(4)->get();
+
+        return view('frontend.posts', compact('posts', 'categories', 'recentPosts'));
+    }
+
+    public function postShow(string $slug): View
+    {
+        $post = Post::with(['category', 'approvedComments'])->where('slug', $slug)->where('status', 'published')->firstOrFail();
+        $post->increment('views_count');
+
+        $categories = Category::withCount(['posts' => fn ($q) => $q->where('status', 'published')])->orderBy('sort_order')->get();
+        $recentPosts = Post::where('status', 'published')->where('id', '!=', $post->id)->latest('published_at')->limit(4)->get();
+
+        return view('frontend.post-detail', compact('post', 'categories', 'recentPosts'));
+    }
+
+    public function storeComment(Request $request, Post $post): RedirectResponse
+    {
+        if ($request->filled('hp_field')) {
+            return back()->with('success', 'Terima kasih, komentar Anda telah berhasil dikirim.');
+        }
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:150'],
+            'website' => ['nullable', 'string', 'max:200'],
+            'comment' => ['required', 'string', 'max:1500'],
+        ]);
+
+        PostComment::create([
+            'post_id' => $post->id,
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'website' => $validated['website'] ?? null,
+            'comment' => $validated['comment'],
+            'is_approved' => true,
+        ]);
+
+        return back()->with('success', 'Terima kasih, komentar Anda telah berhasil dikirim.');
+    }
+
+    public function documents(Request $request): View
+    {
+        $documents = Document::query()
+            ->where('is_active', true)
+            ->when($request->filled('kategori'), fn ($q) => $q->where('category', $request->kategori))
+            ->when($request->filled('q'), fn ($q) => $q->where('title', 'like', '%' . trim($request->q) . '%'))
+            ->orderBy('category')
+            ->latest()
+            ->get();
+
+        return view('frontend.documents', [
+            'documents' => $documents,
+            'activeCategory' => $request->input('kategori'),
+        ]);
+    }
+
+    public function downloadDocument(Document $document): StreamedResponse|RedirectResponse
+    {
+        abort_unless($document->is_active, 404);
+        $document->increment('download_count');
+
+        $fullPath = $document->file_path ? public_path($document->file_path) : null;
+        if ($fullPath && is_file($fullPath)) {
+            $ext = strtolower($document->file_type ?: pathinfo($fullPath, PATHINFO_EXTENSION) ?: 'pdf');
+            $mime = $ext === 'pdf' ? 'application/pdf' : 'application/octet-stream';
+
+            return response()->streamDownload(function () use ($fullPath) {
+                readfile($fullPath);
+            }, $document->slug . '.' . $ext, [
+                'Content-Type' => $mime,
+            ]);
+        }
+
+        if ($document->external_url) {
+            return redirect()->away($document->external_url);
+        }
+
+        return back()->with('error', 'Berkas fisik belum tersedia.');
+    }
+
+    public function facilities(): View
+    {
+        $facilities = Facility::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('frontend.facilities', compact('facilities'));
+    }
+
+    public function alumni(): View
+    {
+        $alumni = AlumniProfile::where('is_active', true)->latest()->get();
+        $events = Event::where('status', '!=', 'draft')->orderByDesc('event_date')->limit(2)->get();
+        $posts = Post::with('category')->where('status', 'published')->latest('published_at')->limit(3)->get();
+
+        return view('frontend.alumni', compact('alumni', 'events', 'posts'));
+    }
+
+    public function tuition(): View
+    {
+        $packages = TuitionPackage::where('is_active', true)->orderBy('sort_order')->get();
+        $faqs = Faq::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('frontend.tuition', compact('packages', 'faqs'));
+    }
+
+    public function faq(): View
+    {
+        $faqs = Faq::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('frontend.faq', compact('faqs'));
+    }
+
+    public function contact(): View
+    {
+        $programs = Program::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('frontend.contact', compact('programs'));
+    }
+
+    public function storeContact(Request $request): RedirectResponse
+    {
+        if ($request->filled('hp_field')) {
+            return back()->with('success', 'Pesan Anda telah diterima oleh Sekretariat Prodi Teknik Informatika UMMI.');
+        }
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'email' => ['required', 'email', 'max:150'],
+            'phone' => ['nullable', 'string', 'max:35'],
+            'subject' => ['nullable', 'string', 'max:180'],
+            'message' => ['required', 'string', 'max:3000'],
+        ], [
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'email.required' => 'Alamat email wajib diisi.',
+            'message.required' => 'Isi pesan atau pertanyaan wajib ditulis.',
+        ]);
+
+        ContactMessage::create([
+            ...$validated,
+            'status' => 'unread',
+            'ip_address' => $request->ip(),
+        ]);
+
+        return back()->with('success', 'Pesan Anda telah diterima oleh Sekretariat Prodi Teknik Informatika UMMI. Kami akan segera menghubungi Anda.');
+    }
+
+    public function storeAdmission(Request $request): RedirectResponse
+    {
+        if ($request->filled('hp_field')) {
+            return back()->with('success', 'Data konsultasi & minat pendaftaran Anda berhasil dikirim!');
+        }
+
+        $validated = $request->validate([
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['nullable', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150'],
+            'phone' => ['required', 'string', 'max:35'],
+            'birth_date' => ['nullable', 'date'],
+            'origin_school' => ['nullable', 'string', 'max:180'],
+            'city' => ['nullable', 'string', 'max:120'],
+            'postal_code' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'program_interest' => ['nullable', 'string', 'max:180'],
+            'message' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        AdmissionInquiry::create([
+            ...$validated,
+            'status' => 'baru',
+        ]);
+
+        return back()->with('success', 'Data konsultasi & minat pendaftaran Anda berhasil dikirim! Tim PMB Prodi TI UMMI akan segera menghubungi nomor Anda.');
+    }
+
+    public function search(Request $request): View
+    {
+        $query = trim((string) $request->input('q', ''));
+
+        $lecturers = collect();
+        $courses = collect();
+        $programs = collect();
+        $researches = collect();
+        $posts = collect();
+        $events = collect();
+        $documents = collect();
+
+        if ($query !== '') {
+            $term = '%' . $query . '%';
+
+            $lecturers = Lecturer::where('is_active', true)
+                ->where(fn ($q) => $q
+                    ->where('name', 'like', $term)
+                    ->orWhere('nidn', 'like', $term)
+                    ->orWhere('expertise', 'like', $term)
+                    ->orWhere('structural_position', 'like', $term)
+                    ->orWhere('functional_position', 'like', $term))
+                ->orderBy('sort_order')
+                ->limit(12)
+                ->get();
+
+            $courses = Curriculum::with(['lecturer', 'program'])
+                ->where('is_active', true)
+                ->where(fn ($q) => $q
+                    ->where('code', 'like', $term)
+                    ->orWhere('name', 'like', $term)
+                    ->orWhere('category', 'like', $term)
+                    ->orWhere('description', 'like', $term))
+                ->orderBy('semester')
+                ->limit(15)
+                ->get();
+
+            $programs = Program::where('is_active', true)
+                ->where(fn ($q) => $q
+                    ->where('title', 'like', $term)
+                    ->orWhere('category', 'like', $term)
+                    ->orWhere('excerpt', 'like', $term)
+                    ->orWhere('description', 'like', $term))
+                ->orderBy('sort_order')
+                ->get();
+
+            $researches = Research::where('status', '!=', 'draft')
+                ->where(fn ($q) => $q
+                    ->where('title', 'like', $term)
+                    ->orWhere('lead_researcher', 'like', $term)
+                    ->orWhere('journal_name', 'like', $term)
+                    ->orWhere('abstract', 'like', $term)
+                    ->orWhere('category', 'like', $term))
+                ->orderByDesc('year')
+                ->limit(10)
+                ->get();
+
+            $posts = Post::with('category')
+                ->where('status', 'published')
+                ->where(fn ($q) => $q
+                    ->where('title', 'like', $term)
+                    ->orWhere('excerpt', 'like', $term)
+                    ->orWhere('content', 'like', $term)
+                    ->orWhere('tags', 'like', $term))
+                ->latest('published_at')
+                ->limit(10)
+                ->get();
+
+            $events = Event::where('status', '!=', 'draft')
+                ->where(fn ($q) => $q
+                    ->where('title', 'like', $term)
+                    ->orWhere('excerpt', 'like', $term)
+                    ->orWhere('location', 'like', $term)
+                    ->orWhere('category_label', 'like', $term))
+                ->orderByDesc('event_date')
+                ->limit(8)
+                ->get();
+
+            $documents = Document::where('is_active', true)
+                ->where(fn ($q) => $q
+                    ->where('title', 'like', $term)
+                    ->orWhere('document_number', 'like', $term)
+                    ->orWhere('description', 'like', $term)
+                    ->orWhere('category', 'like', $term))
+                ->latest()
+                ->limit(10)
+                ->get();
+        }
+
+        $totalResults = $lecturers->count()
+            + $courses->count()
+            + $programs->count()
+            + $researches->count()
+            + $posts->count()
+            + $events->count()
+            + $documents->count();
+
+        return view('frontend.search', compact(
+            'query',
+            'totalResults',
+            'lecturers',
+            'courses',
+            'programs',
+            'researches',
+            'posts',
+            'events',
+            'documents'
+        ));
+    }
+
+    public function legacyRedirect(string $page): RedirectResponse
+    {
+        $target = match (strtolower($page)) {
+            'index', 'home-university', 'home-university-op', 'home-admission', 'home-courses' => route('home'),
+            'about' => route('about'),
+            'faculty', 'teacher' => route('lecturers.index'),
+            'faculty-details' => route('organization'),
+            'teacher-details' => Lecturer::query()->value('slug') ? route('lecturers.show', Lecturer::query()->value('slug')) : route('lecturers.index'),
+            'program', 'program-2' => route('programs.index'),
+            'program-details' => route('curriculum'),
+            'program-details-sidebar' => route('documents.index'),
+            'research' => route('researches.index'),
+            'research-details', 'service-details' => Research::query()->value('slug') ? route('researches.show', Research::query()->value('slug')) : route('researches.index'),
+            'event' => route('events.index'),
+            'event-details' => Event::query()->value('slug') ? route('events.show', Event::query()->value('slug')) : route('events.index'),
+            'blog' => route('posts.index'),
+            'blog-details', 'blog-details-sidebar' => Post::query()->value('slug') ? route('posts.show', Post::query()->value('slug')) : route('posts.index'),
+            'campus' => route('facilities.index'),
+            'alumni' => route('alumni.index'),
+            'pricing' => route('tuition.index'),
+            'faq' => route('faq.index'),
+            'contact' => route('contact.index'),
+            default => route('home'),
+        };
+
+        return redirect()->to($target);
+    }
+}

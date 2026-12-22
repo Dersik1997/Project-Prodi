@@ -1,0 +1,88 @@
+/* ==========================================================================
+   PRODI TI UMMI — Minimal Compatibility Layer
+   Preserves 100% of original download-version (Stadum) layout & design
+   while keeping UMMI Blue (#1E4FA3) theme color & dynamic image safety.
+   ========================================================================== */
+
+/* 1. Missing Bootstrap 5.0-beta1 utility classes used in inner Blade views */
+.fw-semibold { font-weight: 600 !important; }
+.fw-medium { font-weight: 500 !important; }
+.rounded-3 { border-radius: 0.5rem !important; }
+.rounded-4 { border-radius: 0.75rem !important; }
+
+/* 2. Cool-blue tint for .why-bg to harmonize with UMMI Blue (#1E4FA3) */
+.why-bg {
+    background-color: #F4F7FC;
+}
+
+/* 3. Active nav indicator without altering Stadum menu layout */
+.header-layout1 .main-menu > ul > li.active-nav > a {
+    color: var(--theme-color);
+}
+
+/* 4. Dynamic image aspect-ratio safety for database-uploaded photos */
+.academic-card .academic-img img,
+.campus-card .campus-img img,
+.blog-card .blog-img-box img,
+.event-card .event-card-img img,
+.story-card .box-img img,
+.recent-post .media-img img,
+.insta-thumb img,
+.instr-card .instr-img img {
+    object-fit: cover;
+}
+
+.instr-card .instr-img img {
+    object-position: top center;
+}
+
+.testi-card-thumb .avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* 5. Academic RichText Content Typography */
+.prodi-richtext {
+    line-height: 1.85;
+    color: var(--body-color);
+    font-size: 16px;
+}
+
+.prodi-richtext p {
+    margin-bottom: 18px;
+}
+
+.prodi-richtext h2,
+.prodi-richtext h3,
+.prodi-richtext h4 {
+    color: var(--title-color);
+    margin-top: 26px;
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+.prodi-richtext ul,
+.prodi-richtext ol {
+    margin-bottom: 18px;
+    padding-left: 22px;
+}
+
+.prodi-richtext li {
+    margin-bottom: 6px;
+}
+
+.prodi-richtext blockquote {
+    margin: 22px 0;
+    padding: 18px 22px;
+    border-left: 4px solid var(--theme-color);
+    background-color: #F4F7FC;
+    border-radius: 0 10px 10px 0;
+}
+
+.prodi-richtext a {
+    color: var(--theme-color);
+    font-weight: 600;
+    text-decoration: underline;
+}

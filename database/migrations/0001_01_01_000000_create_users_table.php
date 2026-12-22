@@ -15,6 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('role', 30)->default('admin')->index(); // superadmin, kaprodi, admin, dosen
+            $table->string('position')->nullable();
+            $table->string('nidn', 30)->nullable();
+            $table->string('phone', 30)->nullable();
+            $table->string('avatar')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->timestamp('last_login_at')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
