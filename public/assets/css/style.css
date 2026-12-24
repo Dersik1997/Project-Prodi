@@ -90,16 +90,16 @@ Version: 1.0.0
 /*------------------- 1.2. Function -------------------*/
 /*------------------- 1.3. Variable-------------------*/
 :root {
-  --theme-color: #1E4FA3;
-  --theme-color2: #FFEC40;
+  --theme-color: #1976D2;
+  --theme-color2: #facc15;
   --title-color: #081933;
-  --title-color2: #00274C;
+  --title-color2: #0D47A1;
   --title-color3: #070E20;
   --title-color4: #13182B;
   --body-color: #506172;
-  --smoke-color: #FFF6F8;
+  --smoke-color: #EFF6FF;
   --smoke-color2: #F8FAFE;
-  --smoke-color3: #FCF6F1;
+  --smoke-color3: #FEFCE8;
   --black-color: #081933;
   --black-color2: #202844;
   --th-border-color: #D3DBE2;
@@ -118,12 +118,12 @@ Version: 1.0.0
   --black-color7: #0E0E13;
   --black-color8: #070E20;
   --white-color: #ffffff;
-  --yellow-color: #FFB539;
+  --yellow-color: #facc15;
   --success-color: #28a745;
   --error-color: #dc3545;
   --th-border-color5: #49515C;
   --th-border-color6: #383D46;
-  --title-font: "Playfair Display", serif;
+  --title-font: "Outfit", "Plus Jakarta Sans", sans-serif;
   --subtitle-font: "Urbanist", sans-serif;
   --body-font: "Plus Jakarta Sans", sans-serif;
   --icon-font: "Font Awesome 6 Pro";
@@ -163,7 +163,7 @@ body::-webkit-scrollbar {
 }
 
 body::-webkit-scrollbar-track {
-  background: rgba(252, 0, 18, 0.1);
+  background: rgba(33, 150, 243, 0.12);
   box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
   border-radius: 0px;
@@ -176,8 +176,8 @@ body::-webkit-scrollbar-thumb {
 }
 
 .theme-yellow {
-  --theme-color: #FFEC40;
-  --theme-color2: #FF4F38;
+  --theme-color: #facc15;
+  --theme-color2: #2196f3;
   --th-body-background: #13182B;
 }
 
@@ -210,8 +210,8 @@ body::-webkit-scrollbar-thumb {
 }
 
 .theme-yellow2 {
-  --theme-color: #FFEC40;
-  --theme-color2: #3282FB;
+  --theme-color: #facc15;
+  --theme-color2: #2196f3;
 }
 
 .theme-yellow2 .color-scheme-wrap .switchIcon {
@@ -3069,7 +3069,7 @@ textarea.is-invalid {
   font-weight: 700;
   color: var(--title-color);
   box-sizing: border-box;
-  text-shadow: 0 0 1px rgba(30, 79, 163, 0.4);
+  text-shadow: 0 0 1px rgba(25, 118, 210, 0.4);
   position: relative;
   line-height: normal;
   white-space: nowrap;
@@ -7213,7 +7213,7 @@ a.text-theme:hover,
 }
 
 .widget_info {
-  background: #FFF6F8;
+  background: #EFF6FF;
   border: 1px solid var(--theme-color);
   position: relative;
   z-index: 2;
@@ -16441,7 +16441,7 @@ span.select2-selection.select2-selection--single:focus {
   height: 80px;
   line-height: 80px;
   text-align: center;
-  background: #FFF6F8;
+  background: #EFF6FF;
   color: var(--theme-color);
   font-size: 24px;
   -webkit-transition: all 0.4s ease-in-out;
@@ -17442,7 +17442,7 @@ span.select2-selection.select2-selection--single:focus {
 /*------------------- 4.00. Team  -------------------*/
 /* Team global ---------------------------------- */
 .team-area {
-  background-color: #FFF6F8;
+  background-color: #EFF6FF;
 }
 
 .th-team {
@@ -18401,7 +18401,7 @@ span.select2-selection.select2-selection--single:focus {
 }
 
 .team-author .box-content {
-  background: #D3224D;
+  background: var(--theme-color);
   border-radius: 3px;
   padding: 25px 48px;
   /* Medium Large devices */
@@ -20318,7 +20318,7 @@ span.select2-selection.select2-selection--single:focus {
 }
 
 .checklist li:before {
-  content: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_651_4102)'%3E%3Cpath d='M23.3137 3.2813C22.9607 2.92762 22.3878 2.92701 22.0348 3.2798L11.1835 14.1024L7.26844 9.85022C6.93014 9.483 6.35817 9.45919 5.99034 9.79744C5.6228 10.1357 5.59927 10.708 5.93756 11.0755L10.4903 16.02C10.6571 16.2012 10.8904 16.3064 11.1365 16.3115C11.1431 16.3118 11.1495 16.3118 11.1558 16.3118C11.3949 16.3118 11.6249 16.2168 11.7944 16.048L23.312 4.56056C23.6659 4.20783 23.6665 3.63497 23.3137 3.2813Z' fill='%23D3224D'/%3E%3Cpath d='M23.0955 11.0955C22.5959 11.0955 22.191 11.5004 22.191 12C22.191 17.6195 17.6195 22.191 12 22.191C6.38081 22.191 1.80905 17.6195 1.80905 12C1.80905 6.38081 6.38081 1.80905 12 1.80905C12.4996 1.80905 12.9045 1.40414 12.9045 0.904547C12.9045 0.404906 12.4996 0 12 0C5.38312 0 0 5.38312 0 12C0 18.6166 5.38312 24 12 24C18.6166 24 24 18.6166 24 12C24 11.5004 23.5951 11.0955 23.0955 11.0955Z' fill='%23D3224D'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_651_4102'%3E%3Crect width='24' height='24' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
+  content: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_651_4102)'%3E%3Cpath d='M23.3137 3.2813C22.9607 2.92762 22.3878 2.92701 22.0348 3.2798L11.1835 14.1024L7.26844 9.85022C6.93014 9.483 6.35817 9.45919 5.99034 9.79744C5.6228 10.1357 5.59927 10.708 5.93756 11.0755L10.4903 16.02C10.6571 16.2012 10.8904 16.3064 11.1365 16.3115C11.1431 16.3118 11.1495 16.3118 11.1558 16.3118C11.3949 16.3118 11.6249 16.2168 11.7944 16.048L23.312 4.56056C23.6659 4.20783 23.6665 3.63497 23.3137 3.2813Z' fill='%231976D2'/%3E%3Cpath d='M23.0955 11.0955C22.5959 11.0955 22.191 11.5004 22.191 12C22.191 17.6195 17.6195 22.191 12 22.191C6.38081 22.191 1.80905 17.6195 1.80905 12C1.80905 6.38081 6.38081 1.80905 12 1.80905C12.4996 1.80905 12.9045 1.40414 12.9045 0.904547C12.9045 0.404906 12.4996 0 12 0C5.38312 0 0 5.38312 0 12C0 18.6166 5.38312 24 12 24C18.6166 24 24 18.6166 24 12C24 11.5004 23.5951 11.0955 23.0955 11.0955Z' fill='%231976D2'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_651_4102'%3E%3Crect width='24' height='24' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
   position: absolute;
   left: 0;
   top: 2px;
@@ -21254,7 +21254,7 @@ span.select2-selection.select2-selection--single:focus {
 }
 
 .why-bg {
-  background-color: #FFF6F8;
+  background-color: #EFF6FF;
 }
 
 .why-video {
@@ -21834,7 +21834,7 @@ span.select2-selection.select2-selection--single:focus {
 }
 
 .faculty-area {
-  background-color: #FFF6F8;
+  background-color: #EFF6FF;
 }
 
 .research-card {
@@ -22364,7 +22364,7 @@ span.select2-selection.select2-selection--single:focus {
 }
 
 .accordion-card.style3 .accordion-button:not(.collapsed)::after {
-  background-color: #FFF6F8;
+  background-color: #EFF6FF;
   color: var(--theme-color);
   -webkit-transform: rotate(-180deg);
       -ms-transform: rotate(-180deg);
@@ -22416,7 +22416,7 @@ span.select2-selection.select2-selection--single:focus {
 
 /* top-rated -----------------*/
 .top-rated {
-  background-color: #FFF6F8;
+  background-color: #EFF6FF;
   padding: 30px 78px;
   display: -webkit-box;
   display: -webkit-flex;
@@ -23678,7 +23678,7 @@ span.select2-selection.select2-selection--single:focus {
 /*------------------- 4.00. Process -------------------*/
 /* Process Card ---------------------------------- */
 .process-area {
-  background-color: #FFF6F8;
+  background-color: #EFF6FF;
 }
 
 .process-card {
@@ -24268,7 +24268,7 @@ span.select2-selection.select2-selection--single:focus {
 
 .feature-card {
   padding: 48px 40px;
-  background-color: #FFF6F8;
+  background-color: #EFF6FF;
   /* Medium Large devices */
   /* Medium Large devices */
 }
@@ -29161,7 +29161,7 @@ span.select2-selection.select2-selection--single:focus {
 }
 
 .community-card2:nth-child(4) .community-icon {
-  background: #FFF6F8;
+  background: #EFF6FF;
 }
 
 .community-card2 .community-icon {
@@ -31190,7 +31190,7 @@ Mentorship Area Home 3
 
 /*------------------- 4.00. Story -------------------*/
 .banner-area-1 {
-  background-color: #FFF6F8;
+  background-color: #EFF6FF;
 }
 
 .banner-wrap1 {

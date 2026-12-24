@@ -28,27 +28,31 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/fontawesome.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/magnific-popup.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/swiper-bundle.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v={{ filemtime(public_path('assets/css/style.css')) }}">
     <link rel="stylesheet" href="{{ asset('assets/css/prodi-layout.css') }}?v={{ filemtime(public_path('assets/css/prodi-layout.css')) }}">
     @stack('styles')
 </head>
 
 <body>
+    <!-- Techie Cursor Follower -->
+    <div class="cursor-follower" aria-hidden="true"></div>
+
     <!-- Preloader -->
     <div class="preloader">
         <button class="th-btn preloaderCls">Lewati Preloader</button>
         <div class="preloader-inner">
-            <img src="{{ asset('assets/img/logo-ummi.png') }}" alt="{{ $prodi->university }}">
+            <img src="{{ asset('assets/img/logo-prodi-ti.png') }}" alt="Teknik Informatika — Universitas Muhammadiyah Sukabumi" style="max-width: 96px; height: auto;">
             <span class="loader">
-                {{ $prodi->university }}
-                <span class="loading-text">{{ $prodi->university }}</span>
+                TEKNIK INFORMATIKA
+                <span class="loading-text">TEKNIK INFORMATIKA</span>
             </span>
+            <span class="preloader-subtext">Universitas Muhammadiyah Sukabumi</span>
         </div>
     </div>
 
@@ -59,8 +63,12 @@
             <div class="widget footer-widget">
                 <div class="th-widget-about">
                     <div class="about-logo">
-                        <a href="{{ route('home') }}">
-                            <img src="{{ asset('assets/img/logo-ti-ummi.png') }}" alt="{{ $prodi->short_name }}" style="max-height: 50px; width: auto;">
+                        <a href="{{ route('home') }}" class="prodi-brand-lockup is-compact">
+                            <img src="{{ asset('assets/img/logo-prodi-ti.png') }}" alt="Teknik Informatika UMMI" class="prodi-brand-img">
+                            <span class="prodi-brand-text">
+                                <span class="prodi-brand-title">TEKNIK INFORMATIKA</span>
+                                <span class="prodi-brand-subtitle">Universitas Muhammadiyah Sukabumi</span>
+                            </span>
                         </a>
                     </div>
                     <p class="about-text">{{ $prodi->short_description }}</p>
@@ -120,7 +128,13 @@
         <div class="th-menu-area text-center">
             <button class="th-menu-toggle"><i class="fal fa-times"></i></button>
             <div class="mobile-logo">
-                <a href="{{ route('home') }}"><img src="{{ asset('assets/img/logo-ti-ummi.png') }}" alt="{{ $prodi->short_name }}" style="max-height: 46px; width: auto;"></a>
+                <a href="{{ route('home') }}" class="prodi-brand-lockup is-compact">
+                    <img src="{{ asset('assets/img/logo-prodi-ti.png') }}" alt="Teknik Informatika UMMI" class="prodi-brand-img">
+                    <span class="prodi-brand-text">
+                        <span class="prodi-brand-title">TEKNIK INFORMATIKA</span>
+                        <span class="prodi-brand-subtitle">Universitas Muhammadiyah Sukabumi</span>
+                    </span>
+                </a>
             </div>
             <div class="th-mobile-menu">
                 <ul>
@@ -210,8 +224,12 @@
                 <div class="row justify-content-between align-items-center">
                     <div class="col-auto">
                         <div class="header-logo">
-                            <a href="{{ route('home') }}">
-                                <img src="{{ asset('assets/img/logo-ti-ummi.png') }}" alt="{{ $prodi->short_name }}" style="max-height: 52px; width: auto;" />
+                            <a href="{{ route('home') }}" class="prodi-brand-lockup">
+                                <img src="{{ asset('assets/img/logo-prodi-ti.png') }}" alt="Teknik Informatika UMMI" class="prodi-brand-img" />
+                                <span class="prodi-brand-text">
+                                    <span class="prodi-brand-title">TEKNIK INFORMATIKA</span>
+                                    <span class="prodi-brand-subtitle">Universitas Muhammadiyah Sukabumi</span>
+                                </span>
                             </a>
                         </div>
                     </div>
@@ -253,13 +271,17 @@
                             <div class="col-auto">
                                 <div class="header-left d-flex align-items-center">
                                     <div class="header-logo d-block d-sm-none">
-                                        <a href="{{ route('home') }}">
-                                            <img src="{{ asset('assets/img/logo-ti-ummi.png') }}" alt="{{ $prodi->short_name }}" style="max-height: 38px; width: auto;" />
+                                        <a href="{{ route('home') }}" class="prodi-brand-lockup is-compact">
+                                            <img src="{{ asset('assets/img/logo-prodi-ti.png') }}" alt="Teknik Informatika UMMI" class="prodi-brand-img" />
+                                            <span class="prodi-brand-text">
+                                                <span class="prodi-brand-title">TEKNIK INFORMATIKA</span>
+                                                <span class="prodi-brand-subtitle">Universitas Muhammadiyah Sukabumi</span>
+                                            </span>
                                         </a>
                                     </div>
                                     <div class="header-button d-none d-sm-block">
                                         <a href="{{ route('contact.index') }}" class="th-btn">
-                                            Daftar / PMB
+                                            Daftar PMB
                                             <img src="{{ asset('assets/img/icon/right-icon.svg') }}" class="th-arrow" alt="icon">
                                         </a>
                                     </div>
@@ -366,14 +388,14 @@
     @yield('content')
 
     <!-- Footer Area -->
-    <footer class="footer-wrapper footer-default footer-overlay" data-bg-src="{{ asset('assets/img/bg/footer-bg-1.jpg') }}">
+    <footer class="footer-wrapper footer-default footer-overlay">
         <div class="footer-top">
             <div class="container">
                 <div class="row gy-40 align-items-center justify-content-between">
                     <div class="col-xl-auto">
                         <div class="footer-logo z-index-common">
                             <a href="{{ route('home') }}" class="d-inline-flex align-items-center gap-3 text-decoration-none">
-                                <img src="{{ asset('assets/img/logo-ummi.png') }}" alt="UMMI" style="max-height: 50px; width: auto;">
+                                <img src="{{ asset('assets/img/logo-prodi-ti.png') }}" alt="Teknik Informatika UMMI" style="max-height: 52px; width: auto;">
                                 <div class="text-white">
                                     <div class="fw-bold" style="font-size: 18px; line-height: 1.25;">{{ $prodi->name }}</div>
                                     <div style="font-size: 13px; opacity: 0.82;">{{ $prodi->faculty }} — {{ $prodi->university }}</div>
@@ -489,7 +511,7 @@
     <div id="login-form" class="popup-login-register mfp-hide">
         <div class="p-2">
             <div class="text-center mb-4">
-                <img src="{{ asset('assets/img/logo-ti-ummi.png') }}" alt="{{ $prodi->short_name }}" style="max-height: 46px; width: auto;" class="mb-3">
+                <img src="{{ asset('assets/img/logo-prodi-ti.png') }}" alt="Teknik Informatika UMMI" style="max-height: 54px; width: auto;" class="mb-3">
                 <h3 class="box-title mb-1">Portal Kontrol Prodi</h3>
                 <p class="mb-0 text-secondary" style="font-size: 14px;">Masuk untuk mengelola data akademik, riset, berita, dan layanan Prodi TI UMMI.</p>
             </div>

@@ -642,7 +642,6 @@ About Area
         <div class="about-shep-2 shape-mockup d-none d-xxl-block" data-bottom="0%" data-right="0%">
             <img src="assets/img/shape/feature-shep-2-home-1.png" alt="shape">
         </div>
-        <span class="about-shape-right shape-mockup jump-reverse" data-right="3%" data-top="2%"><img src="assets/img/shape/ab-shape1-2.png" alt=""></span>
         <div class="container">
             <div class="about-wrap1 position-relative z-index-2">
                 <div class="row gy-60 align-items-center justify-content-center">
@@ -714,7 +713,6 @@ About Area
                 </div>
             </div>
         </div>
-        <span class="about-shape-left shape-mockup movingX d-none d-xxl-block" data-bottom="0%" data-left="2%"><img src="assets/img/shape/ab-shape1-1.png" alt=""></span>
     </div>
     <div class="counter-area1 overflow-hidden ">
         <div class="container th-container2">
@@ -1004,9 +1002,6 @@ About Area
         </div>
     </section>
     <section class="why-area why-bg position-relative space overflow-hidden">
-        <div class="why-shape jump shape-mockup" data-left="0%" data-bottom="10%">
-            <img src="assets/img/shape/why-1-1.png" alt="">
-        </div>
         <div class="container">
             <div class="row gy-4">
                 <div class="col-xl-8">

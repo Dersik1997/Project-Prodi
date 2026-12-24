@@ -95,7 +95,7 @@
     <!-- Video Profil -->
     <div class="video-area-1 position-relative overflow-hidden" data-overlay="title" data-opacity="3" data-bg-src="{{ asset('assets/img/video-banner/video-bg-1-1.jpg') }}">
         <div class="video-thumb1-1 video-box-center">
-            <a href="{{ $prodi->youtube_profile_url ?: 'https://www.youtube.com/watch?v=EZfLOSQ8hW8' }}" class="video-play-btn popup-video">
+            <a href="{{ $prodi->youtube_profile_url ?: 'https://www.youtube.com/watch?v=7l36skZ-Au8' }}" class="video-play-btn popup-video">
                 <i class="fa-sharp fa-solid fa-play"></i>
             </a>
         </div>

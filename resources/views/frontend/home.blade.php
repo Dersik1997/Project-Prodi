@@ -70,7 +70,7 @@
                                     </div>
                                     <div class="col-xxl-6 col-xl-4 col-lg-3">
                                         <div class="hero-video text-center ms-xl-5 ps-xl-5" data-ani="fadeinright" data-ani-delay="0.9s">
-                                            <a href="{{ $prodi->youtube_profile_url ?: 'https://www.youtube.com/watch?v=EZfLOSQ8hW8' }}" class="video-play-btn popup-video">
+                                            <a href="{{ $prodi->youtube_profile_url ?: 'https://www.youtube.com/watch?v=7l36skZ-Au8' }}" class="video-play-btn popup-video">
                                                 <i class="fa-sharp fa-solid fa-play"></i>
                                             </a>
                                         </div>
@@ -95,31 +95,31 @@
                 <div class="col-xl-3 col-md-6 feature-card_wrapp">
                     <div class="feature-card wow fadeInUp" data-wow-delay=".2s">
                         <div class="box-icon"><img src="{{ asset('assets/img/icon/feature-icon1-1.svg') }}" alt="icon"></div>
-                        <h3 class="box-title">Kurikulum OBE</h3>
-                        <p class="box-text style2">Kurikulum Outcome-Based Education selaras standar industri &amp; sertifikasi BNSP.</p>
+                        <h3 class="box-title">Pendidikan</h3>
+                        <p class="box-text style2">Kurikulum Outcome-Based Education (OBE) selaras standar industri &amp; sertifikasi BNSP.</p>
                         <a href="{{ route('curriculum') }}" class="th-btn style-border2 th-icon">Lihat Kurikulum</a>
                     </div>
                 </div>
                 <div class="col-xl-3 col-md-6 feature-card_wrapp">
                     <div class="feature-card wow fadeInUp" data-wow-delay=".4s">
                         <div class="box-icon"><img src="{{ asset('assets/img/icon/feature-icon1-2.svg') }}" alt="icon"></div>
-                        <h3 class="box-title">Riset &amp; Inovasi</h3>
-                        <p class="box-text style2">Kolaborasi penelitian aktif dosen &amp; mahasiswa pada jurnal SINTA serta Scopus.</p>
+                        <h3 class="box-title">Penelitian</h3>
+                        <p class="box-text style2">Kolaborasi riset dan inovasi aktif dosen serta mahasiswa pada jurnal SINTA dan Scopus.</p>
                         <a href="{{ route('researches.index') }}" class="th-btn style-border2 th-icon">Jelajahi Riset</a>
                     </div>
                 </div>
                 <div class="col-xl-3 col-md-6 feature-card_wrapp">
                     <div class="feature-card wow fadeInUp" data-wow-delay=".6s">
                         <div class="box-icon"><img src="{{ asset('assets/img/icon/feature-icon1-3.svg') }}" alt="icon"></div>
-                        <h3 class="box-title">Lab Komputasi</h3>
-                        <p class="box-text style2">Fasilitas laboratorium RPL, AI &amp; Data Science, serta Jaringan &amp; IoT modern.</p>
-                        <a href="{{ route('facilities.index') }}" class="th-btn style-border2 th-icon">Fasilitas Lab</a>
+                        <h3 class="box-title">Pengabdian</h3>
+                        <p class="box-text style2">Penerapan teknologi tepat guna untuk pemberdayaan masyarakat dan mitra daerah.</p>
+                        <a href="{{ route('pengabdian.index') }}" class="th-btn style-border2 th-icon">Lihat Pengabdian</a>
                     </div>
                 </div>
                 <div class="col-xl-3 col-md-6 feature-card_wrapp">
                     <div class="feature-card wow fadeInUp" data-wow-delay=".8s">
                         <div class="box-icon"><img src="{{ asset('assets/img/icon/feature-icon1-4.svg') }}" alt="icon"></div>
-                        <h3 class="box-title">Tekno-Religi</h3>
+                        <h3 class="box-title">Al Islam &amp; Kemuhammadiyahan</h3>
                         <p class="box-text style2">Pembentukan engineer kompeten, beretika profesi, dan berakhlak Islami.</p>
                         <a href="{{ route('about') }}" class="th-btn style-border2 th-icon">Profil Prodi</a>
                     </div>
@@ -133,7 +133,6 @@
         <div class="about-shep-2 shape-mockup d-none d-xxl-block" data-bottom="0%" data-right="0%">
             <img src="{{ asset('assets/img/shape/feature-shep-2-home-1.png') }}" alt="shape">
         </div>
-        <span class="about-shape-right shape-mockup jump-reverse" data-right="3%" data-top="2%"><img src="{{ asset('assets/img/shape/ab-shape1-2.png') }}" alt=""></span>
         <div class="container">
             <div class="about-wrap1 position-relative z-index-2">
                 <div class="row gy-60 align-items-center justify-content-center">
@@ -154,7 +153,7 @@
                                 <div class="discount-wrapp">
                                     <div class="logo"><img src="{{ asset('assets/img/logo-ummi-sm.png') }}" alt="UMMI" style="max-width: 56px;"></div>
                                     <div class="discount-tag">
-                                        <span class="discount-anime">* EST {{ $prodi->established_year }} * AKREDITASI {{ strtoupper($prodi->accreditation) }} *</span>
+                                        <span class="discount-anime">* TEKNIK INFORMATIKA * EST {{ $prodi->established_year }} * UM SUKABUMI&nbsp;</span>
                                     </div>
                                 </div>
                             </div>
@@ -193,7 +192,6 @@
                 </div>
             </div>
         </div>
-        <span class="about-shape-left shape-mockup movingX d-none d-xxl-block" data-bottom="0%" data-left="2%"><img src="{{ asset('assets/img/shape/ab-shape1-1.png') }}" alt=""></span>
     </div>
 
     <!-- Counter Statistik Nyata -->
@@ -298,9 +296,6 @@
 
     <!-- Mengapa Memilih TI UMMI -->
     <section class="why-area why-bg position-relative space overflow-hidden">
-        <div class="why-shape jump shape-mockup" data-left="0%" data-bottom="10%">
-            <img src="{{ asset('assets/img/shape/why-1-1.png') }}" alt="">
-        </div>
         <div class="container">
             <div class="row gy-4">
                 <div class="col-xl-8">
@@ -372,7 +367,7 @@
                         <div class="why-video-bg overflow-hidden gsap-parallax">
                             <img src="{{ asset('assets/img/why/why-video1-1.jpg') }}" alt="image">
                             <div class="why-video-btn">
-                                <a href="{{ $prodi->youtube_profile_url ?: 'https://www.youtube.com/watch?v=EZfLOSQ8hW8' }}" class="play-btn popup-video">
+                                <a href="{{ $prodi->youtube_profile_url ?: 'https://www.youtube.com/watch?v=7l36skZ-Au8' }}" class="play-btn popup-video">
                                     <i class="fa-sharp fa-solid fa-play"></i>
                                 </a>
                             </div>
@@ -385,9 +380,6 @@
 
     <!-- Fasilitas & Laboratorium -->
     <section class="campus overflow-hidden space">
-        <div class="campus-shape jump shape-mockup d-none d-xxl-block" data-bottom="22%" data-right="5%">
-            <img src="{{ asset('assets/img/shape/campus-1-1.png') }}" alt="shape">
-        </div>
         <div class="container">
             <div class="row justify-content-lg-between justify-content-center align-items-center">
                 <div class="col-lg-8 col-12">
@@ -467,9 +459,6 @@
     <section class="event-area-1 position-relative overflow-hidden space" id="event-sec">
         <div class="event-shape shape-mockup d-none d-xxl-block" data-top="0%" data-left="0%">
             <img src="{{ asset('assets/img/shape/shape-2.png') }}" alt="">
-        </div>
-        <div class="event-shape jump shape-mockup d-none d-xxl-block" data-bottom="0%" data-left="3%">
-            <img src="{{ asset('assets/img/shape/event-1-1.png') }}" alt="">
         </div>
         <div class="container">
             <div class="row justify-content-lg-between justify-content-center align-items-center">
@@ -642,7 +631,6 @@
     <section class="faq-area-1 position-relative space overflow-hidden">
         <div class="faq-shape1 shape-mockup" data-top="0%" data-left="0%"><img src="{{ asset('assets/img/shape/feature-shep-home-1.png') }}" alt="shape"></div>
         <div class="faq-shape2 shape-mockup" data-bottom="0%" data-right="0%"><img src="{{ asset('assets/img/shape/feature-shep-2-home-1.png') }}" alt="shape"></div>
-        <div class="faq-shape3 movingX shape-mockup" data-bottom="0%" data-right="2%"><img src="{{ asset('assets/img/shape/faq-1-1.png') }}" alt="shape"></div>
         <div class="ripple-shape d-none d-xl-block">
             <span class="ripple-1"></span>
             <span class="ripple-2"></span>
