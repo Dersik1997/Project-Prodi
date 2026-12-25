@@ -47,7 +47,7 @@ class FrontendController extends Controller
     {
         return view('frontend.about', [
             'testimonials' => AlumniProfile::where('is_active', true)->latest()->get(),
-            'lecturers' => Lecturer::where('is_active', true)->orderBy('sort_order')->limit(4)->get(),
+            'lecturers' => Lecturer::sortByHierarchy(Lecturer::where('is_active', true)->get())->take(4),
             'facilities' => Facility::where('is_active', true)->orderBy('sort_order')->limit(3)->get(),
         ]);
     }
@@ -63,9 +63,9 @@ class FrontendController extends Controller
                     ->orWhere('expertise', 'like', $term)
                     ->orWhere('structural_position', 'like', $term));
             })
-            ->orderBy('sort_order')
-            ->orderBy('name')
             ->get();
+
+        $lecturers = Lecturer::sortByHierarchy($lecturers);
 
         return view('frontend.lecturers', compact('lecturers'));
     }
@@ -82,7 +82,9 @@ class FrontendController extends Controller
 
     public function organization(): View
     {
-        $structuralLecturers = Lecturer::where('is_active', true)->where('is_structural', true)->orderBy('sort_order')->get();
+        $structuralLecturers = Lecturer::sortByHierarchy(
+            Lecturer::where('is_active', true)->where('is_structural', true)->get()
+        );
         $labs = Facility::where('is_active', true)->where('category', 'Laboratorium')->orderBy('sort_order')->get();
         $programs = Program::where('is_active', true)->orderBy('sort_order')->get();
 
