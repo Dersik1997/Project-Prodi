@@ -474,7 +474,7 @@
                             <div class="menu-all-pages-container">
                                 <ul class="menu">
                                     <li><a href="{{ route('about') }}">Profil &amp; Visi Misi</a></li>
-                                    <li><a href="{{ route('lecturers.index') }}">Dosen &amp; Struktural</a></li>
+                                    <li><a href="{{ route('lecturers.index') }}">Dosen &amp; Tenaga Pendidik</a></li>
                                     <li><a href="{{ route('curriculum') }}">Kurikulum OBE</a></li>
                                     <li><a href="{{ route('researches.index') }}">Penelitian &amp; Jurnal</a></li>
                                     <li><a href="{{ route('pengabdian.index') }}">Pengabdian (PkM)</a></li>

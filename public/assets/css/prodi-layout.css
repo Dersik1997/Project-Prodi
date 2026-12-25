@@ -455,6 +455,19 @@ font[style*="vertical-align: inherit"] {
     background: linear-gradient(135deg, #eab308 0%, #facc15 60%, #fde047 100%);
 }
 
+.feature-sec-1 .feature-card .box-icon {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px !important;
+}
+
+.feature-sec-1 .feature-card .box-icon img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
 .feature-sec-1 .feature-card_wrapp:nth-child(-n+3) .feature-card .box-icon img {
     filter: brightness(0) invert(1);
 }
@@ -962,6 +975,14 @@ select {
 .about-thumb img,
 .video-box img {
     border-radius: var(--prodi-radius-md);
+}
+
+/* Seamless square edges for Kisah Sukses Sivitas / alumni photo strip */
+.story-slider1 .story-card,
+.story-slider1 .story-card .box-img,
+.story-slider1 .story-card .box-img img,
+.story-slider1 .story-card .story-content {
+    border-radius: 0 !important;
 }
 
 /* Additional Rounded Tags, Date Badges, Collage Images & Section Boxes */
