@@ -92,7 +92,7 @@
     <!-- Baris 2: Distribusi SKS per Semester & Ringkasan Publikasi / Skema Riset -->
     <div class="row g-3 mb-4">
         <div class="col-xl-7">
-            <div class="adm-card h-100">
+            <div class="adm-card h-100 d-flex flex-column">
                 <div class="adm-card-head">
                     <div>
                         <h2 class="adm-card-title">Sebaran Beban Studi Kurikulum (Semester 1 – 8)</h2>
@@ -102,7 +102,7 @@
                         <i class="fa-solid fa-plus"></i> Tambah MK
                     </a>
                 </div>
-                <div class="adm-card-body">
+                <div class="adm-card-body flex-grow-1 d-flex flex-column justify-content-between gap-4">
                     <div class="adm-bar-grid">
                         @foreach ($semesterBreakdown as $sem)
                             @php
@@ -117,6 +117,39 @@
                                 <span class="text-muted tabular-nums" style="font-size: 11px;">{{ $sem['courses'] }} MK</span>
                             </div>
                         @endforeach
+                    </div>
+
+                    @php
+                        $totalCourses = collect($semesterBreakdown)->sum('courses');
+                        $totalSksSem = collect($semesterBreakdown)->sum('sks');
+                        $avgSks = count($semesterBreakdown) > 0 ? number_format($totalSksSem / count($semesterBreakdown), 1) : 0;
+                        $peakSem = collect($semesterBreakdown)->sortByDesc('sks')->first();
+                    @endphp
+                    <div class="row g-2 pt-3" style="border-top: 1px solid var(--adm-border-subtle);">
+                        <div class="col-6 col-sm-3">
+                            <div class="p-2 px-3 rounded-3" style="background: var(--adm-surface-alt); border: 1px solid var(--adm-border);">
+                                <div class="text-muted" style="font-size: 11px; font-weight: 600;">TOTAL MK</div>
+                                <div class="fw-bold tabular-nums mt-1" style="color: var(--adm-navy); font-size: 15px;">{{ $totalCourses }} MK</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="p-2 px-3 rounded-3" style="background: var(--adm-surface-alt); border: 1px solid var(--adm-border);">
+                                <div class="text-muted" style="font-size: 11px; font-weight: 600;">TOTAL SKS</div>
+                                <div class="fw-bold tabular-nums mt-1" style="color: var(--adm-navy); font-size: 15px;">{{ $totalSksSem }} SKS</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="p-2 px-3 rounded-3" style="background: var(--adm-surface-alt); border: 1px solid var(--adm-border);">
+                                <div class="text-muted" style="font-size: 11px; font-weight: 600;">RATA-RATA</div>
+                                <div class="fw-bold tabular-nums mt-1" style="color: var(--adm-navy); font-size: 15px;">{{ $avgSks }} SKS/Sem</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="p-2 px-3 rounded-3" style="background: var(--adm-surface-alt); border: 1px solid var(--adm-border);">
+                                <div class="text-muted" style="font-size: 11px; font-weight: 600;">BEBAN PUNCAK</div>
+                                <div class="fw-bold tabular-nums mt-1" style="color: var(--adm-navy); font-size: 15px;">Sem {{ $peakSem['semester'] ?? '-' }} ({{ $peakSem['sks'] ?? 0 }})</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -133,7 +166,7 @@
                 <div class="adm-card-body">
                     <div class="row g-2 mb-3">
                         <div class="col-6">
-                            <div class="p-3 rounded-3 border" style="background: var(--adm-surface-alt);">
+                            <div class="p-3 rounded-3" style="background: var(--adm-surface-alt); border: 1px solid var(--adm-border);">
                                 <div class="text-muted" style="font-size: 11.5px; font-weight: 600;">BERITA &amp; PEMBACA</div>
                                 <div class="fw-bold fs-5 tabular-nums mt-1" style="color: var(--adm-navy);">
                                     {{ $metrics['posts_published'] }} Artikel
@@ -144,7 +177,7 @@
                             </div>
                         </div>
                         <div class="col-6">
-                            <div class="p-3 rounded-3 border" style="background: var(--adm-surface-alt);">
+                            <div class="p-3 rounded-3" style="background: var(--adm-surface-alt); border: 1px solid var(--adm-border);">
                                 <div class="text-muted" style="font-size: 11.5px; font-weight: 600;">BERKAS &amp; UNDUHAN</div>
                                 <div class="fw-bold fs-5 tabular-nums mt-1" style="color: var(--adm-navy);">
                                     {{ $metrics['documents_total'] }} Dokumen
@@ -165,11 +198,11 @@
                         @endphp
                         <div class="mb-2">
                             <div class="d-flex justify-content-between mb-1" style="font-size: 12.5px;">
-                                <span class="fw-semibold text-dark">{{ $cat->category }}</span>
+                                <span class="fw-semibold" style="color: var(--adm-text);">{{ $cat->category }}</span>
                                 <span class="text-secondary tabular-nums">{{ $cat->total }} judul ({{ $pct }}%)</span>
                             </div>
-                            <div class="progress" style="height: 6px; background-color: #EBF0F7;">
-                                <div class="progress-bar" style="width: {{ $pct }}%; background-color: var(--adm-blue);"></div>
+                            <div class="progress rounded-pill" style="height: 8px; background-color: var(--adm-track-bg, #EBF0F7);">
+                                <div class="progress-bar rounded-pill" style="width: {{ $pct }}%; background: linear-gradient(90deg, #1976D2 0%, #2196f3 100%);"></div>
                             </div>
                         </div>
                     @empty

@@ -21,11 +21,11 @@
                 @foreach ($facilities as $fac)
                     <div class="col-xl-4 col-md-6">
                         <div class="campus-card h-100">
-                            <div class="campus-img global-img">
+                            <div class="campus-img global-img position-relative">
                                 <img src="{{ $fac->image_url }}" alt="{{ $fac->name }}" class="img-1">
+                                <span class="d-inline-block rounded-pill px-3 py-1 fw-semibold text-white shadow-sm" style="position: absolute; top: 12px; right: 12px; z-index: 2; background: linear-gradient(135deg, #0D47A1 0%, #1976D2 100%); font-size: 12px; line-height: 1.3;">{{ $fac->category }}</span>
                             </div>
                             <div class="campus-content">
-                                <span class="badge bg-primary mb-2">{{ $fac->category }}</span>
                                 <h3 class="box-title">{{ $fac->name }}</h3>
                                 @if ($fac->location || $fac->capacity)
                                     <p class="text-muted mb-2" style="font-size: 13.5px;">

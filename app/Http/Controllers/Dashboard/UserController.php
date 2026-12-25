@@ -42,7 +42,7 @@ class UserController extends Controller
             'position' => ['nullable', 'string', 'max:150'],
             'nidn' => ['nullable', 'string', 'max:30'],
             'phone' => ['nullable', 'string', 'max:30'],
-            'password' => ['required', 'confirmed', Password::min(6)],
+            'password' => ['required', 'confirmed', Password::min(8)],
             'avatar_file' => ['nullable', 'image', 'max:2048'],
         ]);
 
@@ -82,7 +82,7 @@ class UserController extends Controller
             'position' => ['nullable', 'string', 'max:150'],
             'nidn' => ['nullable', 'string', 'max:30'],
             'phone' => ['nullable', 'string', 'max:30'],
-            'password' => ['nullable', 'confirmed', Password::min(6)],
+            'password' => ['nullable', 'confirmed', Password::min(8)],
             'avatar_file' => ['nullable', 'image', 'max:2048'],
         ]);
 

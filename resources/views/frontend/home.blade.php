@@ -24,19 +24,21 @@
                                                 </p>
                                                 <div class="btn-wrap justify-content-center justify-content-lg-start" data-ani="slideinup" data-ani-delay="0.8s">
                                                     @if ($slide->primary_button_text)
-                                                        <a href="{{ url($slide->primary_button_url ?: '/profil') }}" class="th-btn white-hover th-icon">{{ $slide->primary_button_text }}</a>
+                                                        @php $btn1 = \App\Support\SafeUrl::href($slide->primary_button_url, '/profil'); @endphp
+                                                        <a href="{{ str_starts_with($btn1, 'http') ? $btn1 : url($btn1) }}" @if (str_starts_with($btn1, 'http')) target="_blank" rel="noopener noreferrer" @endif class="th-btn white-hover th-icon">{{ $slide->primary_button_text }}</a>
                                                     @endif
                                                     @if ($slide->secondary_button_text)
-                                                        <a href="{{ url($slide->secondary_button_url ?: '/berita') }}" class="th-btn style-border1 th-icon white-hover">{{ $slide->secondary_button_text }}</a>
+                                                        @php $btn2 = \App\Support\SafeUrl::href($slide->secondary_button_url, '/berita'); @endphp
+                                                        <a href="{{ str_starts_with($btn2, 'http') ? $btn2 : url($btn2) }}" @if (str_starts_with($btn2, 'http')) target="_blank" rel="noopener noreferrer" @endif class="th-btn style-border1 th-icon white-hover">{{ $slide->secondary_button_text }}</a>
                                                     @endif
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    @if ($slide->video_url)
+                                    @if ($slideVideo = \App\Support\SafeUrl::external($slide->video_url))
                                         <div class="col-xxl-6 col-xl-4 col-lg-3">
                                             <div class="hero-video text-center ms-xl-5 ps-xl-5" data-ani="fadeinright" data-ani-delay="0.9s">
-                                                <a href="{{ $slide->video_url }}" class="video-play-btn popup-video">
+                                                <a href="{{ $slideVideo }}" class="video-play-btn popup-video">
                                                     <i class="fa-sharp fa-solid fa-play"></i>
                                                 </a>
                                             </div>
@@ -177,7 +179,7 @@
                                     </div>
                                 </div>
                                 <div class="about-feature wow fadeInUp" data-wow-delay=".4s">
-                                    <span class="box-icon"><i class="fa-solid fa-bullseye" style="font-size: 28px;"></i></span>
+                                    <span class="box-icon"><img src="{{ asset('assets/img/icon/ab-vision.svg') }}" alt="Visi Keilmuan"></span>
                                     <div class="box-content">
                                         <h3 class="box-title">Visi Keilmuan Unggul</h3>
                                         <p class="box-text">{{ \Illuminate\Support\Str::limit($prodi->vision, 145) }}</p>
@@ -209,7 +211,7 @@
                 <div class="counter-card wow fadeInUp" data-wow-delay=".4s">
                     <div class="box-icon"><img src="{{ asset('assets/img/icon/counter-icon1-2.svg') }}" alt="icon"></div>
                     <div class="media-body">
-                        <h3 class="box-number"><span class="counter-number">{{ max($prodi->stat_lecturers, $lecturersCount) }}</span></h3>
+                        <h3 class="box-number"><span class="counter-number">{{ $lecturersCount }}</span></h3>
                         <p class="box-text">Dosen &amp; Tenaga Pendidik</p>
                     </div>
                 </div>
@@ -510,7 +512,7 @@
                 <div class="col-xl-6 order-1 order-xl-0">
                     <div class="apply-stadum-titlebox title-area">
                         <div class="sec-title-wrap">
-                            <span class="sub-title text-anim">PENDAFTARAN {{ strtoupper($prodi->short_name) }}</span>
+                            <span class="sub-title text-anim">PMB {{ strtoupper($prodi->short_name) }}</span>
                             <h2 class="sec-title text-white text-anim2">Bangun Karir Teknologi Anda di {{ $prodi->university }}</h2>
                         </div>
                         <div class="box-text-wrap">
@@ -572,28 +574,17 @@
                         <div class="chancellor-titlebox title-area">
                             <span class="sub-title text-anim">SAMBUTAN PIMPINAN PRODI</span>
                             <h2 class="sec-title text-anim2">{{ $prodi->kaprodi_title ?: 'Ketua Program Studi' }}</h2>
-                            <p class="box-text mt-25 wow fadeInUp" data-wow-delay=".4s">{{ $prodi->kaprodi_message }}</p>
+                            <blockquote class="mt-25 mb-3 wow fadeInUp" data-wow-delay=".4s">
+                                <p class="box-text mb-0">
+                                    {{ $prodi->kaprodi_message }}
+                                    <span class="fw-bold ms-1 text-nowrap" style="color: #0D47A1;">&mdash; {{ $prodi->kaprodi_name }}</span>
+                                </p>
+                            </blockquote>
                         </div>
                         <div class="chancellor-content">
-                            <div class="skill-feature wow fadeInUp" data-wow-delay=".2s">
-                                <h3 class="skill-feature-title">Rekayasa Perangkat Lunak &amp; Cloud</h3>
-                                <div class="progress"><div class="progress-bar" style="width: 96%;"><div class="progress-value">96%</div></div></div>
-                            </div>
-                            <div class="skill-feature wow fadeInUp" data-wow-delay=".4s">
-                                <h3 class="skill-feature-title">Kecerdasan Buatan &amp; Sains Data</h3>
-                                <div class="progress"><div class="progress-bar" style="width: 94%;"><div class="progress-value">94%</div></div></div>
-                            </div>
-                            <div class="skill-feature wow fadeInUp" data-wow-delay=".6s">
-                                <h3 class="skill-feature-title">Serapan Lulusan &amp; Sertifikasi Kompetensi</h3>
-                                <div class="progress"><div class="progress-bar" style="width: 92%;"><div class="progress-value">92%</div></div></div>
-                            </div>
-                            <div class="chancellor-bottom">
+                            <div class="chancellor-bottom mt-3">
                                 <div class="chancellor-action">
                                     <a href="{{ route('lecturers.index') }}" class="th-btn th-icon">Lihat Seluruh Dosen</a>
-                                </div>
-                                <div class="chancellor-signature-box text-sm-center">
-                                    <p class="box-text fw-bold">{{ $prodi->kaprodi_name }}</p>
-                                    <img src="{{ asset('assets/img/icon/signature.png') }}" class="chancellor-signature" alt="signature">
                                 </div>
                             </div>
                         </div>
@@ -602,8 +593,6 @@
             </div>
         </div>
     </section>
-
-    @include('frontend.partials.marquee')
 
     <!-- CTA Pendaftaran -->
     <div class="community-area space" data-bg-src="{{ asset('assets/img/bg/community-home-1.png') }}">

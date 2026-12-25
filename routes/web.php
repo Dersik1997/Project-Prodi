@@ -49,7 +49,7 @@ Route::get('/agenda/{slug}', [FrontendController::class, 'eventShow'])->name('ev
 Route::get('/berita', [FrontendController::class, 'posts'])->name('posts.index');
 Route::get('/berita/{slug}', [FrontendController::class, 'postShow'])->name('posts.show');
 Route::post('/berita/{post}/komentar', [FrontendController::class, 'storeComment'])
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:6,1')
     ->name('posts.comments.store');
 
 Route::get('/berkas', [FrontendController::class, 'documents'])->name('documents.index');
@@ -67,7 +67,7 @@ Route::post('/kontak', [FrontendController::class, 'storeContact'])
     ->middleware('throttle:5,1')
     ->name('contact.store');
 Route::post('/pendaftaran-minat', [FrontendController::class, 'storeAdmission'])
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:5,1')
     ->name('admission.store');
 
 /*
@@ -77,7 +77,7 @@ Route::post('/pendaftaran-minat', [FrontendController::class, 'storeAdmission'])
 */
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('throttle:12,1')
+    ->middleware('throttle:6,1')
     ->name('login.attempt');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Concerns\HandlesUploads;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
+use App\Models\Lecturer;
 use App\Models\ProdiProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,8 +18,9 @@ class ProdiProfileController extends Controller
     public function edit(): View
     {
         $profile = ProdiProfile::current();
+        $activeLecturersCount = Lecturer::where('is_active', true)->count();
 
-        return view('dashboard.profile.edit', compact('profile'));
+        return view('dashboard.profile.edit', compact('profile', 'activeLecturersCount'));
     }
 
     public function update(Request $request): RedirectResponse
@@ -59,7 +61,6 @@ class ProdiProfileController extends Controller
             'youtube_url' => ['nullable', 'string', 'max:255'],
             'linkedin_url' => ['nullable', 'string', 'max:255'],
             'stat_students' => ['required', 'integer', 'min:0'],
-            'stat_lecturers' => ['required', 'integer', 'min:0'],
             'stat_alumni' => ['required', 'integer', 'min:0'],
             'stat_partners' => ['required', 'integer', 'min:0'],
         ]);
@@ -71,7 +72,16 @@ class ProdiProfileController extends Controller
 
         unset($validated['missions_text'], $validated['goals_text'], $validated['kaprodi_photo_file']);
 
+        if (! $request->filled('whatsapp') && $request->filled('phone')) {
+            $digits = preg_replace('/\D+/', '', (string) $validated['phone']);
+            if (str_starts_with($digits, '0')) {
+                $digits = '62' . substr($digits, 1);
+            }
+            $validated['whatsapp'] = $digits ?: null;
+        }
+
         $profile->fill($validated);
+        $profile->stat_lecturers = Lecturer::where('is_active', true)->count();
         $profile->missions = $this->parseLines($request->input('missions_text'));
         $profile->goals = $this->parseLines($request->input('goals_text'));
         $profile->save();

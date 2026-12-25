@@ -32,8 +32,8 @@
                         <div class="prodi-richtext mb-4">{!! \App\Support\RichText::render($research->content) !!}</div>
                     @endif
 
-                    @if ($research->publication_url)
-                        <a href="{{ $research->publication_url }}" target="_blank" class="th-btn th-icon">
+                    @if ($pubUrl = \App\Support\SafeUrl::external($research->publication_url))
+                        <a href="{{ $pubUrl }}" target="_blank" rel="noopener noreferrer" class="th-btn th-icon">
                             Buka Publikasi Jurnal / DOI
                         </a>
                     @endif

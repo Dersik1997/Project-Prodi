@@ -56,7 +56,7 @@
                                 TEKNIK <span class="text-body">INFORMATIKA</span>
                             </span>
                             <span class="text-secondary mt-1" style="font-size: 11px; font-weight: 500;">
-                                Portal Kontrol Prodi &bull; UMMI
+                                Panel Admin Website Prodi TI UMMI
                             </span>
                         </div>
                     </a>
@@ -385,7 +385,7 @@
             function syncIcon() {
                 if (!icon) return;
                 var isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
-                icon.className = isDark ? 'ti ti-sun fs-2 text-warning' : 'ti ti-moon fs-2';
+                icon.className = isDark ? 'ti ti-sun fs-2 text-white' : 'ti ti-moon fs-2';
             }
             syncIcon();
             if (btn) {
@@ -985,9 +985,9 @@
                     if (sourceMode) return;
                     editor.focus();
                     if (b.cmd === 'createLink') {
-                        const url = window.prompt('Masukkan URL tautan (mis. https://ummi.ac.id):', 'https://');
-                        if (url && url !== 'https://') {
-                            document.execCommand('createLink', false, url);
+                        const url = window.prompt('Masukkan URL tautan (https://, http://, mailto:, atau /path):', 'https://');
+                        if (url && url !== 'https://' && /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(url.trim())) {
+                            document.execCommand('createLink', false, url.trim());
                         }
                     } else {
                         document.execCommand(b.cmd, false, b.val || null);

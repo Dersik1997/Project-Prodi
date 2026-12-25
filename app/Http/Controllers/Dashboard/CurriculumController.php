@@ -22,18 +22,31 @@ class CurriculumController extends Controller
             ->with(['program', 'lecturer'])
             ->when($request->filled('q'), function ($q) use ($request) {
                 $term = '%' . trim($request->q) . '%';
-                $q->where(fn ($sub) => $sub->where('code', 'like', $term)->orWhere('name', 'like', $term));
+                $q->where(fn ($sub) => $sub->where('code', 'like', $term)
+                    ->orWhere('name', 'like', $term)
+                    ->orWhere('english_name', 'like', $term)
+                    ->orWhere('knowledge_area', 'like', $term));
             })
             ->when($request->filled('semester'), fn ($q) => $q->where('semester', (int) $request->semester))
             ->when($request->filled('category'), fn ($q) => $q->where('category', $request->category))
+            ->when($request->filled('course_nature'), fn ($q) => $q->where('course_nature', $request->course_nature))
+            ->when($request->filled('knowledge_area'), fn ($q) => $q->where('knowledge_area', $request->knowledge_area))
             ->orderBy('semester')
             ->orderBy('code')
             ->paginate(15)
             ->withQueryString();
 
         $totalSks = (int) Curriculum::where('is_active', true)->sum('total_credits');
+        $wajibSks = (int) Curriculum::where('is_active', true)->where('course_nature', 'Wajib')->sum('total_credits');
+        $pilihanSks = (int) Curriculum::where('is_active', true)->where('course_nature', 'Pilihan')->sum('total_credits');
+        $knowledgeAreas = Curriculum::query()
+            ->whereNotNull('knowledge_area')
+            ->where('knowledge_area', '!=', '')
+            ->distinct()
+            ->orderBy('knowledge_area')
+            ->pluck('knowledge_area');
 
-        return view('dashboard.curriculums.index', compact('courses', 'totalSks'));
+        return view('dashboard.curriculums.index', compact('courses', 'totalSks', 'wajibSks', 'pilihanSks', 'knowledgeAreas'));
     }
 
     public function create(): View
@@ -44,6 +57,8 @@ class CurriculumController extends Controller
                 'credits_theory' => 2,
                 'credits_lab' => 1,
                 'category' => 'Wajib Prodi',
+                'course_nature' => 'Wajib',
+                'cpl_codes' => [],
                 'is_active' => true,
             ]),
             'programs' => Program::orderBy('title')->get(),
@@ -104,10 +119,16 @@ class CurriculumController extends Controller
         $validated = $request->validate([
             'code' => ['required', 'string', 'max:25', 'unique:curriculums,code' . ($ignoreId ? ",{$ignoreId}" : '')],
             'name' => ['required', 'string', 'max:200'],
+            'english_name' => ['nullable', 'string', 'max:200'],
             'semester' => ['required', 'integer', 'min:1', 'max:8'],
             'credits_theory' => ['required', 'integer', 'min:0', 'max:8'],
             'credits_lab' => ['required', 'integer', 'min:0', 'max:6'],
             'category' => ['required', 'string', 'max:80'],
+            'course_nature' => ['nullable', 'in:Wajib,Pilihan'],
+            'knowledge_area' => ['nullable', 'string', 'max:120'],
+            'prerequisite' => ['nullable', 'string', 'max:255'],
+            'cpl_codes' => ['nullable', 'array'],
+            'cpl_codes.*' => ['string', 'max:20'],
             'program_id' => ['nullable', 'exists:programs,id'],
             'lecturer_id' => ['nullable', 'exists:lecturers,id'],
             'description' => ['nullable', 'string'],
@@ -116,6 +137,8 @@ class CurriculumController extends Controller
 
         unset($validated['rps_upload']);
         $validated['code'] = strtoupper(trim($validated['code']));
+        $validated['course_nature'] = $validated['course_nature'] ?? 'Wajib';
+        $validated['cpl_codes'] = array_values(array_filter($validated['cpl_codes'] ?? []));
         $validated['total_credits'] = (int) $validated['credits_theory'] + (int) $validated['credits_lab'];
         $validated['is_active'] = $request->boolean('is_active');
 

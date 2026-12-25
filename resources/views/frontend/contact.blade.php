@@ -12,7 +12,7 @@
                     <div class="contact-feature">
                         <div class="box-icon"><i class="fa-solid fa-location-dot"></i></div>
                         <div class="media-body">
-                            <h3 class="box-title">Alamat Kampus Utama</h3>
+                            <h3 class="box-title">Alamat Sekretariat Prodi</h3>
                             <p class="box-text">{{ $prodi->address }}, {{ $prodi->city }} {{ $prodi->postal_code }}</p>
                         </div>
                     </div>
@@ -56,10 +56,10 @@
         </div>
     </div>
 
-    @if ($prodi->map_embed_url)
+    @if ($safeMapUrl = \App\Support\SafeUrl::mapEmbed($prodi->map_embed_url))
         <div class="container-fluid">
             <div class="contact-map style3">
-                <iframe src="{{ $prodi->map_embed_url }}" allowfullscreen="" loading="lazy"></iframe>
+                <iframe src="{{ $safeMapUrl }}" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 <div class="contact-icon"><img src="{{ asset('assets/img/icon/location-dot.svg') }}" alt=""></div>
             </div>
         </div>

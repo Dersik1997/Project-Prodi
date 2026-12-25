@@ -1,0 +1,162 @@
+[
+    {
+        "code": "CPL01",
+        "description": "Menguasai dan menginternalisasi nilai-nilai keislaman kemuhammadiyahan dalam kehidupan pribadi dan bermasyarakat",
+        "cpmks": [
+            {
+                "code": "CPMK011",
+                "description": "Mampu menginternalisasi nilai-nilai ketaqwaan kepada Tuhan Yang Maha Esa"
+            },
+            {
+                "code": "CPMK012",
+                "description": "Mampu menjalankan kehidupan sosial masyarakat yang berdasarkan aturan dan norma hukum yang berlaku."
+            },
+            {
+                "code": "CPMK013",
+                "description": "Mampu menerapkan kedisiplinan dalam kehidupan\nbermasyarakat dan bernegara."
+            }
+        ]
+    },
+    {
+        "code": "CPL02",
+        "description": "Menguasai kemampuan berfikir kompleks, berkomunikasi efektif, literasi digital, serta jiwa keirausahaan untuk mendukung kapasitas belajar sepanjang hayat",
+        "cpmks": [
+            {
+                "code": "CPMK021",
+                "description": "Mampu..........."
+            }
+        ]
+    },
+    {
+        "code": "CPL03",
+        "description": "Memiliki kemampuan memahami (C2) cara kerja sistem komputer serta menerapkan (C3) berbagai algoritma\/metode (bahan kajian) untuk memecahkan masalah dalam suatu organisasi (konteks).",
+        "cpmks": [
+            {
+                "code": "CPMK031",
+                "description": "Mampu memahami cara kerja sistem komputer"
+            },
+            {
+                "code": "CPMK032",
+                "description": "Mampu menerapkan\/menggunakan berbagai metode\/algoritma dalam memecahkan masalah pada suatu organisasi"
+            }
+        ]
+    },
+    {
+        "code": "CPL04",
+        "description": "Memiliki kompetensi dalam menganalisis (C4) persoalan computing yang kompleks untuk mengidentifikasi solusi pengelolaan proyek teknologi di bidang informatika\/ilmu komputer (bahan kajian) dengan mempertimbangkan perkembangan ilmu transdisiplin (konteks)",
+        "cpmks": [
+            {
+                "code": "CPMK041",
+                "description": "Mampu menganalisis persoalan computing yang kompleks untuk mengidentifikasi solusi pengelolaan proyek teknologi bidang informatika\/ilmu komputer dengan mempertimbangkan wawasan perkembangan ilmu transdisiplin"
+            },
+            {
+                "code": "CPMK042",
+                "description": "Mampu merancang solusi inovatif untuk persoalan computing yang kompleks dengan mempertimbangkan wawasan perkembangan ilmu transdisiplin"
+            }
+        ]
+    },
+    {
+        "code": "CPL05",
+        "description": "Menguasai (C2) konsep teoritis dalam bidang Informatika\/Ilmu Komputer (bahan kajian) untuk mendesain dan mensimulasikan aplikasi teknologi multi-platform (bahan kajian) yang sesuai dengan kebutuhan industri dan masyarakat (konteks).",
+        "cpmks": [
+            {
+                "code": "CPMK051",
+                "description": "Mampu menguasai konsep teoritis bidang pengetahuan Ilmu Komputer\/Informatika dalam mendesain aplikasi teknologi multi-platform yang relevan dengan kebutuhan industri dan masyarakat."
+            },
+            {
+                "code": "CPMK052",
+                "description": "Mampu menguasai konsep teoritis bidang pengetahuan Ilmu Komputer\/Informatika dalam mensimulasikan aplikasi teknologi multi-platform"
+            }
+        ]
+    },
+    {
+        "code": "CPL06",
+        "description": "Memiliki kemampuan berkomunikasi (A2) dan melakukan presentasi (A2) dengan baik, baik secara lisan maupun tertulis (bahan kajian), serta mampu bekerjasama dalam tim (A3) dan mengelola (A4) kelompok maupun diri sendiri (bahan kajian) .",
+        "cpmks": [
+            {
+                "code": "CPMK061",
+                "description": "Mampu mengelola tim, komunikasi dan berkolaborasi dalam proyek teknologi informasi"
+            },
+            {
+                "code": "CPMK062",
+                "description": "Mampu mengelola diri sendiri"
+            },
+            {
+                "code": "CPMK063",
+                "description": "Mampu menyajikan gagasan secara lisan dan tertulis"
+            }
+        ]
+    },
+    {
+        "code": "CPL07",
+        "description": "Memiliki kemampuan menyusun (C3) deskripsi saintifik dari hasil kajian implikasi pengembangan atau implementasi ilmu pengetahuan dan teknologi (bahan kajian) dalam bentuk skripsi atau laporan tugas akhir atau artikel ilmiah (konteks). .",
+        "cpmks": [
+            {
+                "code": "CPMK071",
+                "description": "Mampu menyusun deskripsi saintifik hasil kajian implikasi\npengembangan atau implementasi ilmu pengetahuan teknologi dalam bentuk skripsi atau laporan tugas akhir"
+            },
+            {
+                "code": "CPMK072",
+                "description": "Mampu menyusun deskripsi saintifik hasil kajian implikasi pengembangan atau implementasi ilmu pengetahuan teknologi dalam bentuk artikel ilmiah"
+            }
+        ]
+    },
+    {
+        "code": "CPL08",
+        "description": "Memiliki kemampuan untuk mengimplementasikan (C3) kebutuhan computing dengan menggunakan berbagai metode\/algoritma (bahan kajian) yang sesuai dengan kebutuhan pengguna (konteks).",
+        "cpmks": [
+            {
+                "code": "CPMK081",
+                "description": "Mampu menganalisis dan mendesain kebutuhan computing\ndengan benar."
+            },
+            {
+                "code": "CPMK082",
+                "description": "Mampu mengimplementasikan kebutuhan computing dengan sistematis."
+            },
+            {
+                "code": "CPMK083",
+                "description": "Mampu mengevaluasi kebutuhan computing yang efisien sesuai kebutuhan."
+            },
+            {
+                "code": "CPMK084",
+                "description": "Mampu memenuhi kebutuhan-kebutuhan berbasis\ncomputing."
+            }
+        ]
+    },
+    {
+        "code": "CPL09",
+        "description": "Memiliki kemampuan untuk membuat (C3), menganalisis (C4), mengevaluasi (C5) dan merancang (C6) antarmuka pengguna serta aplikasi interaktif (bahan kajian) dengan mempertimbangkan kebutuhan pengguna dan perkembangan ilmu transdisiplin (konteks).",
+        "cpmks": [
+            {
+                "code": "CPMK091",
+                "description": "Mampu menganalisis dan merancang user interface  dan aplikasi interaktif dengan mempertimbangkan kebutuhan pengguna dan perkembangan ilmu transdisiplin."
+            },
+            {
+                "code": "CPMK092",
+                "description": "Mampu membuat user interface  dan aplikasi interaktif"
+            },
+            {
+                "code": "CPMK093",
+                "description": "Mampu mengevaluasi user interface  dan aplikasi interaktif"
+            }
+        ]
+    },
+    {
+        "code": "CPL10",
+        "description": "Memiliki kemampuan untuk mengimplementasikan (C3), mengevaluasi (C5) dan mengembangkan (C6) solusi berbasis computing multi-platform (bahan kajian) yang sesuai dengan kebutuhan computing dalam suatu organisasi (konteks).",
+        "cpmks": [
+            {
+                "code": "CPMK101",
+                "description": "Mampu mendesain solusi berbasis computing multi-platform yang memenuhi kebutuhan-kebutuhan computing pada sebuah organisasi."
+            },
+            {
+                "code": "CPMK102",
+                "description": "Mampu mengimplementasi solusi berbasis computing multi- platform."
+            },
+            {
+                "code": "CPMK103",
+                "description": "Mampu mengevaluasi solusi berbasis computing multi- platform."
+            }
+        ]
+    }
+]

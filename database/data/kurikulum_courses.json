@@ -1,0 +1,1022 @@
+[
+    {
+        "code": "U101001",
+        "name": "Aqidah Ahklaq",
+        "english_name": "Aqidah and Islamic Ethics",
+        "semester": 1,
+        "credits_theory": 1,
+        "credits_lab": 1,
+        "total_credits": 2,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": null,
+        "cpl_codes": [],
+        "description": "Aqidah and Islamic Ethics. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "U101002",
+        "name": "Pendidikan Pancasila",
+        "english_name": "Pancasila Education",
+        "semester": 1,
+        "credits_theory": 1,
+        "credits_lab": 1,
+        "total_credits": 2,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": null,
+        "cpl_codes": [],
+        "description": "Pancasila Education. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "U101003",
+        "name": "Bahasa Inggris",
+        "english_name": "English",
+        "semester": 1,
+        "credits_theory": 2,
+        "credits_lab": 0,
+        "total_credits": 2,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": null,
+        "cpl_codes": [],
+        "description": "English. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5101001",
+        "name": "Literasi Digital dan Teknologi Informasi",
+        "english_name": "Digital Literacy and Information Technology",
+        "semester": 1,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL02",
+            "CPL06"
+        ],
+        "description": "Digital Literacy and Information Technology. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5101002",
+        "name": "Arsitektur dan Organisasi Komputer",
+        "english_name": "Computer Architecture and Organization",
+        "semester": 1,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Komputer Arsitektur",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL05"
+        ],
+        "description": "Computer Architecture and Organization. Rumpun: Komputer Arsitektur.",
+        "is_active": true
+    },
+    {
+        "code": "5101003",
+        "name": "Kalkulus",
+        "english_name": "Calculus",
+        "semester": 1,
+        "credits_theory": 3,
+        "credits_lab": 0,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Matematika dan Statistika",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL03",
+            "CPL05"
+        ],
+        "description": "Calculus. Rumpun: Matematika dan Statistika.",
+        "is_active": true
+    },
+    {
+        "code": "5101004",
+        "name": "Logika Informatika",
+        "english_name": "Informatics Logic",
+        "semester": 1,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Matematika dan Statistika",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL03",
+            "CPL05"
+        ],
+        "description": "Informatics Logic. Rumpun: Matematika dan Statistika.",
+        "is_active": true
+    },
+    {
+        "code": "5101005",
+        "name": "Dasar Pemrograman",
+        "english_name": "Fundamentals of Programming",
+        "semester": 1,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Algoritma dan Pemrograman",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL04"
+        ],
+        "description": "Fundamentals of Programming. Rumpun: Algoritma dan Pemrograman.",
+        "is_active": true
+    },
+    {
+        "code": "U201004",
+        "name": "Ibadah Muamalah",
+        "english_name": "Islamic Worship and Transactions",
+        "semester": 2,
+        "credits_theory": 1,
+        "credits_lab": 1,
+        "total_credits": 2,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": "Aqidah Ahklaq",
+        "cpl_codes": [],
+        "description": "Islamic Worship and Transactions. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "U201005",
+        "name": "Pendidikan Kewarganegaraan",
+        "english_name": "Civic Education",
+        "semester": 2,
+        "credits_theory": 1,
+        "credits_lab": 1,
+        "total_credits": 2,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": "Pendidikan Pancasila",
+        "cpl_codes": [],
+        "description": "Civic Education. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "U201006",
+        "name": "Bahasa Indonesia",
+        "english_name": "Indonesian Language",
+        "semester": 2,
+        "credits_theory": 1,
+        "credits_lab": 1,
+        "total_credits": 2,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": null,
+        "cpl_codes": [],
+        "description": "Indonesian Language. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5201006",
+        "name": "Algoritma Pemrograman",
+        "english_name": "Algorithm and Programming",
+        "semester": 2,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Algoritma dan Pemrograman",
+        "prerequisite": "Dasar Pemrograman",
+        "cpl_codes": [
+            "CPL03",
+            "CPL08"
+        ],
+        "description": "Algorithm and Programming. Rumpun: Algoritma dan Pemrograman.",
+        "is_active": true
+    },
+    {
+        "code": "5201007",
+        "name": "Sistem Digital",
+        "english_name": "Digital Systems",
+        "semester": 2,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Komputer Arsitektur",
+        "prerequisite": "Logika Informatika",
+        "cpl_codes": [
+            "CPL03",
+            "CPL08"
+        ],
+        "description": "Digital Systems. Rumpun: Komputer Arsitektur.",
+        "is_active": true
+    },
+    {
+        "code": "5201008",
+        "name": "Sistem Operasi",
+        "english_name": "Operating Systems",
+        "semester": 2,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Komputer Arsitektur",
+        "prerequisite": "Arsitektur dan Organisasi Komputer",
+        "cpl_codes": [
+            "CPL03",
+            "CPL05"
+        ],
+        "description": "Operating Systems. Rumpun: Komputer Arsitektur.",
+        "is_active": true
+    },
+    {
+        "code": "5201009",
+        "name": "Matematika Diskrit",
+        "english_name": "Discrete Mathematics",
+        "semester": 2,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Matematika dan Statistika",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL03",
+            "CPL05"
+        ],
+        "description": "Discrete Mathematics. Rumpun: Matematika dan Statistika.",
+        "is_active": true
+    },
+    {
+        "code": "5201010",
+        "name": "Aljabar Linear",
+        "english_name": "Linear Algebra",
+        "semester": 2,
+        "credits_theory": 2,
+        "credits_lab": 0,
+        "total_credits": 2,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Matematika dan Statistika",
+        "prerequisite": "Kalkulus",
+        "cpl_codes": [
+            "CPL03",
+            "CPL05"
+        ],
+        "description": "Linear Algebra. Rumpun: Matematika dan Statistika.",
+        "is_active": true
+    },
+    {
+        "code": "U301007",
+        "name": "Kemuhammadiyahan",
+        "english_name": "Muhammadiyah Studies",
+        "semester": 3,
+        "credits_theory": 2,
+        "credits_lab": 0,
+        "total_credits": 2,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": "Ibadah Muamalah",
+        "cpl_codes": [],
+        "description": "Muhammadiyah Studies. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "U301008",
+        "name": "Kewirausahaan",
+        "english_name": "Entrepreneurship",
+        "semester": 3,
+        "credits_theory": 2,
+        "credits_lab": 0,
+        "total_credits": 2,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": null,
+        "cpl_codes": [],
+        "description": "Entrepreneurship. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5301011",
+        "name": "Struktur Data",
+        "english_name": "Data Structures",
+        "semester": 3,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Algoritma dan Pemrograman",
+        "prerequisite": "Algoritma Pemrograman",
+        "cpl_codes": [
+            "CPL03",
+            "CPL08"
+        ],
+        "description": "Data Structures. Rumpun: Algoritma dan Pemrograman.",
+        "is_active": true
+    },
+    {
+        "code": "5301012",
+        "name": "Statistika Informatika",
+        "english_name": "Statistics for Informatics",
+        "semester": 3,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Matematika dan Statistika",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL03",
+            "CPL05"
+        ],
+        "description": "Statistics for Informatics. Rumpun: Matematika dan Statistika.",
+        "is_active": true
+    },
+    {
+        "code": "5301013",
+        "name": "Rekayasa Perangkat Lunak",
+        "english_name": "Software Engineering",
+        "semester": 3,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Rekayasa Perangkat Lunak",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL04",
+            "CPL08",
+            "CPL09"
+        ],
+        "description": "Software Engineering. Rumpun: Rekayasa Perangkat Lunak.",
+        "is_active": true
+    },
+    {
+        "code": "5301014",
+        "name": "Interaksi Manusia dan Komputer",
+        "english_name": "Human-Computer Interaction",
+        "semester": 3,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Rekayasa Perangkat Lunak",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL05",
+            "CPL09"
+        ],
+        "description": "Human-Computer Interaction. Rumpun: Rekayasa Perangkat Lunak.",
+        "is_active": true
+    },
+    {
+        "code": "5301015",
+        "name": "Basis Data",
+        "english_name": "Database",
+        "semester": 3,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Rekayasa Perangkat Lunak",
+        "prerequisite": "Sistem Operasi",
+        "cpl_codes": [
+            "CPL05"
+        ],
+        "description": "Database. Rumpun: Rekayasa Perangkat Lunak.",
+        "is_active": true
+    },
+    {
+        "code": "5301016",
+        "name": "Pemrograman Berorientasi Objek",
+        "english_name": "Object-Oriented Programming",
+        "semester": 3,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Algoritma dan Pemrograman",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL08"
+        ],
+        "description": "Object-Oriented Programming. Rumpun: Algoritma dan Pemrograman.",
+        "is_active": true
+    },
+    {
+        "code": "U401009",
+        "name": "Islam dan Ilmu Pengetahuan",
+        "english_name": "Islam and Science",
+        "semester": 4,
+        "credits_theory": 2,
+        "credits_lab": 0,
+        "total_credits": 2,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": "Kemuhammadiyahan",
+        "cpl_codes": [],
+        "description": "Islam and Science. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5401017",
+        "name": "Kompleksitas Algoritma",
+        "english_name": "Algorithm Complexity",
+        "semester": 4,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Algoritma dan Pemrograman",
+        "prerequisite": "Struktur Data",
+        "cpl_codes": [
+            "CPL03",
+            "CPL08"
+        ],
+        "description": "Algorithm Complexity. Rumpun: Algoritma dan Pemrograman.",
+        "is_active": true
+    },
+    {
+        "code": "5401018",
+        "name": "Manajemen Basis Data",
+        "english_name": "Database Management",
+        "semester": 4,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Rekayasa Perangkat Lunak",
+        "prerequisite": "Basis Data",
+        "cpl_codes": [
+            "CPL05"
+        ],
+        "description": "Database Management. Rumpun: Rekayasa Perangkat Lunak.",
+        "is_active": true
+    },
+    {
+        "code": "5401019",
+        "name": "Pemrograman Mobile Native",
+        "english_name": "Native Mobile Programming",
+        "semester": 4,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Algoritma dan Pemrograman",
+        "prerequisite": "Pemrograman Berorientasi Objek",
+        "cpl_codes": [
+            "CPL04",
+            "CPL05",
+            "CPL10"
+        ],
+        "description": "Native Mobile Programming. Rumpun: Algoritma dan Pemrograman.",
+        "is_active": true
+    },
+    {
+        "code": "5401020",
+        "name": "Jaringan Komputer",
+        "english_name": "Computer Networks",
+        "semester": 4,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Distributed System",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL04",
+            "CPL09"
+        ],
+        "description": "Computer Networks. Rumpun: Distributed System.",
+        "is_active": true
+    },
+    {
+        "code": "5401021",
+        "name": "Pemrograman Web",
+        "english_name": "Web Programming",
+        "semester": 4,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Algoritma dan Pemrograman",
+        "prerequisite": "Interaksi Manusia dan Komputer",
+        "cpl_codes": [
+            "CPL04",
+            "CPL05",
+            "CPL10"
+        ],
+        "description": "Web Programming. Rumpun: Algoritma dan Pemrograman.",
+        "is_active": true
+    },
+    {
+        "code": "5401022",
+        "name": "Analisis dan Desain Perangkat Lunak",
+        "english_name": "Software Analysis and Design",
+        "semester": 4,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Rekayasa Perangkat Lunak",
+        "prerequisite": "Rekayasa Perangkat Lunak",
+        "cpl_codes": [
+            "CPL04",
+            "CPL08",
+            "CPL09"
+        ],
+        "description": "Software Analysis and Design. Rumpun: Rekayasa Perangkat Lunak.",
+        "is_active": true
+    },
+    {
+        "code": "5501023",
+        "name": "Mikrokontroler",
+        "english_name": "Microcontrollers",
+        "semester": 5,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Komputer Arsitektur",
+        "prerequisite": "Sistem Digital",
+        "cpl_codes": [
+            "CPL03",
+            "CPL08"
+        ],
+        "description": "Microcontrollers. Rumpun: Komputer Arsitektur.",
+        "is_active": true
+    },
+    {
+        "code": "5501024",
+        "name": "Keamanan Data dan Informasi",
+        "english_name": "Data and Information Security",
+        "semester": 5,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Komputer Arsitektur",
+        "prerequisite": "Manajemen Basis Data",
+        "cpl_codes": [
+            "CPL04"
+        ],
+        "description": "Data and Information Security. Rumpun: Komputer Arsitektur.",
+        "is_active": true
+    },
+    {
+        "code": "5501025",
+        "name": "Pengolahan Citra Digital",
+        "english_name": "Digital Image Processing",
+        "semester": 5,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Sistem Cerdas",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL04",
+            "CPL08"
+        ],
+        "description": "Digital Image Processing. Rumpun: Sistem Cerdas.",
+        "is_active": true
+    },
+    {
+        "code": "5501026",
+        "name": "Pemrograman Mobile Multiplatform",
+        "english_name": "Multiplatform Mobile Programming",
+        "semester": 5,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Algoritma dan Pemrograman",
+        "prerequisite": "Pemrograman Mobile Native",
+        "cpl_codes": [
+            "CPL04",
+            "CPL05",
+            "CPL10"
+        ],
+        "description": "Multiplatform Mobile Programming. Rumpun: Algoritma dan Pemrograman.",
+        "is_active": true
+    },
+    {
+        "code": "5501027",
+        "name": "Jaringan Komputer Lanjut",
+        "english_name": "Advanced Computer Networks",
+        "semester": 5,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Distributed System",
+        "prerequisite": "Jaringan Komputer",
+        "cpl_codes": [
+            "CPL04",
+            "CPL09"
+        ],
+        "description": "Advanced Computer Networks. Rumpun: Distributed System.",
+        "is_active": true
+    },
+    {
+        "code": "5501028",
+        "name": "Pemrograman Web Berbasis Framework",
+        "english_name": "Framework-Based Web Programming",
+        "semester": 5,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Algoritma dan Pemrograman",
+        "prerequisite": "Pemrograman Web",
+        "cpl_codes": [
+            "CPL04",
+            "CPL05",
+            "CPL10"
+        ],
+        "description": "Framework-Based Web Programming. Rumpun: Algoritma dan Pemrograman.",
+        "is_active": true
+    },
+    {
+        "code": "5501029",
+        "name": "Kecerdasan Buatan",
+        "english_name": "Artificial Intelligence",
+        "semester": 5,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Sistem Cerdas",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL03",
+            "CPL08"
+        ],
+        "description": "Artificial Intelligence. Rumpun: Sistem Cerdas.",
+        "is_active": true
+    },
+    {
+        "code": "U501010",
+        "name": "Kuliah Kerja Nyata",
+        "english_name": "Student Community Service",
+        "semester": 6,
+        "credits_theory": 0,
+        "credits_lab": 3,
+        "total_credits": 3,
+        "category": "Wajib Universitas (AIK)",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": "Islam dan Ilmu Pengetahuan",
+        "cpl_codes": [],
+        "description": "Student Community Service. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5601030",
+        "name": "Manajemen Proyek Perangkat Lunak",
+        "english_name": "Software Project Management",
+        "semester": 6,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Rekayasa Perangkat Lunak",
+        "prerequisite": "Analisis dan Desain Perangkat Lunak",
+        "cpl_codes": [
+            "CPL02",
+            "CPL04",
+            "CPL06"
+        ],
+        "description": "Software Project Management. Rumpun: Rekayasa Perangkat Lunak.",
+        "is_active": true
+    },
+    {
+        "code": "5601031",
+        "name": "Pemrograman Game",
+        "english_name": "Game Programming",
+        "semester": 6,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Grafik Komputer dan Multimedia",
+        "prerequisite": "Pengolahan Citra Digital",
+        "cpl_codes": [
+            "CPL04",
+            "CPL05",
+            "CPL10"
+        ],
+        "description": "Game Programming. Rumpun: Grafik Komputer dan Multimedia.",
+        "is_active": true
+    },
+    {
+        "code": "5601032",
+        "name": "Machine Learning",
+        "english_name": "Machine Learning",
+        "semester": 6,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Sistem Cerdas",
+        "prerequisite": "Kecerdasan Buatan",
+        "cpl_codes": [
+            "CPL03",
+            "CPL08"
+        ],
+        "description": "Machine Learning. Rumpun: Sistem Cerdas.",
+        "is_active": true
+    },
+    {
+        "code": "5601033",
+        "name": "Metode Penelitian",
+        "english_name": "Research Methods",
+        "semester": 6,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": "Bahasa Indonesia",
+        "cpl_codes": [
+            "CPL07"
+        ],
+        "description": "Research Methods. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5601034",
+        "name": "Kerja Praktik \/ Magang",
+        "english_name": "Internship \/ Practical Work",
+        "semester": 6,
+        "credits_theory": 0,
+        "credits_lab": 3,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL05",
+            "CPL06"
+        ],
+        "description": "Internship \/ Practical Work. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5601035",
+        "name": "Internet of Things",
+        "english_name": "Internet of Things",
+        "semester": 6,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Pilihan \/ Peminatan",
+        "course_nature": "Pilihan",
+        "knowledge_area": "Distributed System",
+        "prerequisite": "Mikrokontroler",
+        "cpl_codes": [
+            "CPL03",
+            "CPL08"
+        ],
+        "description": "Internet of Things. Rumpun: Distributed System.",
+        "is_active": true
+    },
+    {
+        "code": "5601036",
+        "name": "Cloud Computing",
+        "english_name": "Cloud Computing",
+        "semester": 6,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Pilihan \/ Peminatan",
+        "course_nature": "Pilihan",
+        "knowledge_area": "Distributed System",
+        "prerequisite": "Jaringan Komputer Lanjut",
+        "cpl_codes": [
+            "CPL04"
+        ],
+        "description": "Cloud Computing. Rumpun: Distributed System.",
+        "is_active": true
+    },
+    {
+        "code": "5701037",
+        "name": "Komputasi Paralel dan Terdistribusi",
+        "english_name": "Parallel and Distributed Computing",
+        "semester": 7,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Distributed System",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL03",
+            "CPL04",
+            "CPL05",
+            "CPL08"
+        ],
+        "description": "Parallel and Distributed Computing. Rumpun: Distributed System.",
+        "is_active": true
+    },
+    {
+        "code": "5701038",
+        "name": "Usulan Penelitian Skripsi",
+        "english_name": "Undergraduate Thesis Proposal",
+        "semester": 7,
+        "credits_theory": 2,
+        "credits_lab": 1,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": "Metode Penelitian",
+        "cpl_codes": [
+            "CPL06",
+            "CPL07"
+        ],
+        "description": "Undergraduate Thesis Proposal. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5701039",
+        "name": "Digital Forensic",
+        "english_name": "Digital Forensics",
+        "semester": 7,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Komputer Arsitektur",
+        "prerequisite": "Keamanan Data dan Informasi",
+        "cpl_codes": [
+            "CPL04"
+        ],
+        "description": "Digital Forensics. Rumpun: Komputer Arsitektur.",
+        "is_active": true
+    },
+    {
+        "code": "5701040",
+        "name": "Proyek Perangkat Lunak (Capstone)",
+        "english_name": "Software Project (Capstone)",
+        "semester": 7,
+        "credits_theory": 0,
+        "credits_lab": 3,
+        "total_credits": 3,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL02",
+            "CPL04",
+            "CPL06"
+        ],
+        "description": "Software Project (Capstone). Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5701041",
+        "name": "Computer Vision",
+        "english_name": "Computer Vision",
+        "semester": 7,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Pilihan \/ Peminatan",
+        "course_nature": "Pilihan",
+        "knowledge_area": "Sistem Cerdas",
+        "prerequisite": "Machine Learning",
+        "cpl_codes": [
+            "CPL03",
+            "CPL08"
+        ],
+        "description": "Computer Vision. Rumpun: Sistem Cerdas.",
+        "is_active": true
+    },
+    {
+        "code": "5701042",
+        "name": "Software Engineering for Specific Domains",
+        "english_name": "Software Engineering for Specific Domains",
+        "semester": 7,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Pilihan \/ Peminatan",
+        "course_nature": "Pilihan",
+        "knowledge_area": "Rekayasa Perangkat Lunak",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL04",
+            "CPL05",
+            "CPL10"
+        ],
+        "description": "Software Engineering for Specific Domains. Rumpun: Rekayasa Perangkat Lunak.",
+        "is_active": true
+    },
+    {
+        "code": "5701043",
+        "name": "Teknologi Extended Reality (XR)",
+        "english_name": "Extended Reality (XR) Technology",
+        "semester": 7,
+        "credits_theory": 1,
+        "credits_lab": 2,
+        "total_credits": 3,
+        "category": "Pilihan \/ Peminatan",
+        "course_nature": "Pilihan",
+        "knowledge_area": "Grafik Komputer dan Multimedia",
+        "prerequisite": "Pemrograman Game",
+        "cpl_codes": [
+            "CPL04",
+            "CPL05",
+            "CPL10"
+        ],
+        "description": "Extended Reality (XR) Technology. Rumpun: Grafik Komputer dan Multimedia.",
+        "is_active": true
+    },
+    {
+        "code": "5801044",
+        "name": "Etika Profesi",
+        "english_name": "Professional Ethics",
+        "semester": 8,
+        "credits_theory": 2,
+        "credits_lab": 0,
+        "total_credits": 2,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": null,
+        "cpl_codes": [
+            "CPL01",
+            "CPL02",
+            "CPL06"
+        ],
+        "description": "Professional Ethics. Rumpun: Praktik Profesional.",
+        "is_active": true
+    },
+    {
+        "code": "5801045",
+        "name": "Skripsi",
+        "english_name": "Bachelor's Thesis",
+        "semester": 8,
+        "credits_theory": 3,
+        "credits_lab": 3,
+        "total_credits": 6,
+        "category": "Wajib Prodi",
+        "course_nature": "Wajib",
+        "knowledge_area": "Praktik Profesional",
+        "prerequisite": "Usulan Penelitian Skripsi",
+        "cpl_codes": [
+            "CPL06",
+            "CPL07"
+        ],
+        "description": "Bachelor's Thesis. Rumpun: Praktik Profesional.",
+        "is_active": true
+    }
+]

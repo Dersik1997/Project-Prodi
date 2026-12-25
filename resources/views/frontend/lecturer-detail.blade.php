@@ -53,9 +53,9 @@
                             <div class="box-social">
                                 <h3 class="box-title">Profil Ilmiah:</h3>
                                 <div class="th-social mt-10">
-                                    @if ($lecturer->scholar_url)<a target="_blank" href="{{ $lecturer->scholar_url }}" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>@endif
-                                    @if ($lecturer->sinta_url)<a target="_blank" href="{{ $lecturer->sinta_url }}" title="SINTA"><i class="fa-solid fa-book-bookmark"></i></a>@endif
-                                    @if ($lecturer->linkedin_url)<a target="_blank" href="{{ $lecturer->linkedin_url }}" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>@endif
+                                    @if ($scholarUrl = \App\Support\SafeUrl::external($lecturer->scholar_url))<a target="_blank" rel="noopener noreferrer" href="{{ $scholarUrl }}" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>@endif
+                                    @if ($sintaUrl = \App\Support\SafeUrl::external($lecturer->sinta_url))<a target="_blank" rel="noopener noreferrer" href="{{ $sintaUrl }}" title="SINTA"><i class="fa-solid fa-book-bookmark"></i></a>@endif
+                                    @if ($linkedinUrl = \App\Support\SafeUrl::external($lecturer->linkedin_url))<a target="_blank" rel="noopener noreferrer" href="{{ $linkedinUrl }}" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>@endif
                                 </div>
                             </div>
                         </div>

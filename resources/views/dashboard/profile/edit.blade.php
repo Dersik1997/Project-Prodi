@@ -6,20 +6,24 @@
 @endsection
 
 @section('content')
-    <div class="adm-page-head">
-        <div>
-            <div class="adm-page-kicker">PENGATURAN INSTITUSI</div>
-            <h1 class="adm-page-title">Identitas, Visi-Misi &amp; Kontak Program Studi</h1>
-            <p class="adm-page-desc">Seluruh informasi di halaman ini tersinkronisasi langsung dengan header, footer, halaman Profil, dan Beranda website publik.</p>
-        </div>
-        <a href="{{ route('about') }}" target="_blank" class="btn-ummi-outline">
-            <i class="fa-regular fa-eye"></i> Pratinjau Halaman Profil
-        </a>
-    </div>
-
     <form action="{{ route('dashboard.profile.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
+        <div class="adm-page-head">
+            <div>
+                <div class="adm-page-kicker">PENGATURAN INSTITUSI</div>
+                <h1 class="adm-page-title">Identitas, Visi-Misi &amp; Kontak Program Studi</h1>
+                <p class="adm-page-desc">Seluruh informasi di halaman ini tersinkronisasi langsung dengan header, footer, halaman Profil, dan Beranda website publik.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('about') }}" target="_blank" class="btn-ummi-outline">
+                    <i class="fa-regular fa-eye"></i> Pratinjau Halaman Profil
+                </a>
+                <button type="submit" class="btn-ummi">
+                    <i class="fa-solid fa-floppy-disk"></i> Simpan Seluruh Pengaturan
+                </button>
+            </div>
+        </div>
         <div class="row g-4">
             <div class="col-xl-8">
                 <!-- Identitas Dasar & Akreditasi -->
@@ -141,13 +145,10 @@
                         <div class="adm-preview-box mb-3">
                             <img src="{{ $profile->kaprodi_photo_url }}" alt="Kaprodi" id="kaprodiPreview">
                         </div>
-                        <div class="mb-3">
+                        <div class="mb-0">
                             <label class="adm-label">Ganti Foto Kaprodi</label>
                             <input type="file" name="kaprodi_photo_file" class="adm-input" accept="image/*" data-preview-target="kaprodiPreview">
                         </div>
-                        <button type="submit" class="btn-ummi w-100 py-2">
-                            <i class="fa-solid fa-floppy-disk"></i> Simpan Seluruh Pengaturan
-                        </button>
                     </div>
                 </div>
 
@@ -164,7 +165,10 @@
                             </div>
                             <div class="col-6">
                                 <label class="adm-label">Dosen &amp; Tendik</label>
-                                <input type="number" name="stat_lecturers" class="adm-input tabular-nums" value="{{ old('stat_lecturers', $profile->stat_lecturers) }}" required>
+                                <input type="number" class="adm-input tabular-nums" style="background: var(--adm-surface-alt);" value="{{ $activeLecturersCount }}" readonly title="Disinkronkan otomatis dari data Dosen &amp; Tendik aktif">
+                                <div class="text-muted mt-1" style="font-size: 11px;">
+                                    Sinkron otomatis dari <a href="{{ route('dashboard.lecturers.index') }}" class="text-primary fw-semibold">Data Dosen &amp; Tendik</a>.
+                                </div>
                             </div>
                             <div class="col-6">
                                 <label class="adm-label">Total Alumni</label>
@@ -202,15 +206,10 @@
                             <label class="adm-label">Email Resmi Prodi</label>
                             <input type="email" name="email" class="adm-input" value="{{ old('email', $profile->email) }}">
                         </div>
-                        <div class="row g-2 mb-3">
-                            <div class="col-6">
-                                <label class="adm-label">Telepon</label>
-                                <input type="text" name="phone" class="adm-input" value="{{ old('phone', $profile->phone) }}">
-                            </div>
-                            <div class="col-6">
-                                <label class="adm-label">WhatsApp (628...)</label>
-                                <input type="text" name="whatsapp" class="adm-input" value="{{ old('whatsapp', $profile->whatsapp) }}">
-                            </div>
+                        <div class="mb-3">
+                            <label class="adm-label">Telepon / WhatsApp</label>
+                            <input type="text" name="phone" class="adm-input" value="{{ old('phone', $profile->phone ?: $profile->whatsapp) }}" placeholder="08xxxxxxxxxx">
+                            <div class="adm-help">Nomor ini digunakan untuk kontak telepon sekaligus tautan WhatsApp resmi Program Studi.</div>
                         </div>
                         <div class="mb-3">
                             <label class="adm-label">URL Video Profil YouTube</label>

@@ -39,7 +39,26 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="adm-label">Label Kategori <span class="req">*</span></label>
-                                <input type="text" name="category_label" class="adm-input" value="{{ old('category_label', $event->category_label) }}" required>
+                                @php
+                                    $agendaOpts = ['Kuliah Umum', 'Kuliah Tamu', 'Seminar', 'Workshop', 'Bootcamp'];
+                                    $pkmOpts = ['Pengabdian Masyarakat (PkM)', 'Pemberdayaan UMKM', 'Pelatihan & Literasi TI', 'Teknologi Tepat Guna'];
+                                    $currentCat = old('category_label', $event->category_label);
+                                @endphp
+                                <select name="category_label" class="adm-select" required>
+                                    <optgroup label="Kategori Agenda Akademik">
+                                        @foreach ($agendaOpts as $opt)
+                                            <option value="{{ $opt }}" {{ $currentCat === $opt ? 'selected' : '' }}>{{ $opt }}</option>
+                                        @endforeach
+                                    </optgroup>
+                                    <optgroup label="Kategori Pengabdian (PkM)">
+                                        @foreach ($pkmOpts as $opt)
+                                            <option value="{{ $opt }}" {{ $currentCat === $opt ? 'selected' : '' }}>{{ $opt }}</option>
+                                        @endforeach
+                                    </optgroup>
+                                    @if ($currentCat && !in_array($currentCat, array_merge($agendaOpts, $pkmOpts), true))
+                                        <option value="{{ $currentCat }}" selected>{{ $currentCat }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-md-4">
                                 <label class="adm-label">Tanggal Mulai <span class="req">*</span></label>

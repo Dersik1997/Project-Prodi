@@ -29,6 +29,11 @@
                     @endif
 
                     <div class="prodi-richtext mb-4">{!! \App\Support\RichText::render($event->content) !!}</div>
+
+                    @include('frontend.partials.share-buttons', [
+                        'shareTitle' => $event->title,
+                        'shareUrl' => request()->fullUrl(),
+                    ])
                 </div>
 
                 <div class="col-xl-4">
@@ -53,8 +58,9 @@
                                 </ul>
                             </div>
                             @if ($event->registration_url)
+                                @php $regHref = \App\Support\SafeUrl::href($event->registration_url, route('contact.index')); @endphp
                                 <div class="mt-4">
-                                    <a href="{{ url($event->registration_url) }}" class="th-btn w-100">Daftar / Konfirmasi Kehadiran</a>
+                                    <a href="{{ str_starts_with($regHref, 'http') ? $regHref : url($regHref) }}" @if (str_starts_with($regHref, 'http')) target="_blank" rel="noopener noreferrer" @endif class="th-btn w-100">Daftar / Konfirmasi Kehadiran</a>
                                 </div>
                             @endif
                         </div>

@@ -114,15 +114,20 @@ class ExportController extends Controller
 
         return $this->streamCsv(
             'struktur-kurikulum-obe-ti-ummi-' . date('Ymd-His') . '.csv',
-            ['No', 'Semester', 'Kode MK', 'Nama Mata Kuliah', 'SKS Teori', 'SKS Praktikum', 'Total SKS', 'Kategori MK', 'Konsentrasi', 'Dosen Pengampu', 'Ketersediaan RPS'],
+            ['No', 'Semester', 'Kode MK', 'Nama Mata Kuliah', 'Nama Inggris', 'SKS Teori', 'SKS Praktikum', 'Total SKS', 'Sifat', 'Rumpun Keilmuan', 'Prasyarat', 'Pemetaan CPL', 'Kategori MK', 'Konsentrasi', 'Dosen Pengampu', 'Ketersediaan RPS'],
             $rows->values()->map(fn (Curriculum $c, int $i) => [
                 $i + 1,
                 'Semester ' . $c->semester,
                 $c->code,
                 $c->name,
+                $c->english_name ?: '-',
                 $c->credits_theory,
                 $c->credits_lab,
                 $c->total_credits,
+                $c->course_nature ?: 'Wajib',
+                $c->knowledge_area ?: '-',
+                $c->prerequisite ?: '-',
+                ! empty($c->cpl_codes) ? implode(', ', $c->cpl_codes) : '-',
                 $c->category,
                 $c->program?->title ?: 'Umum / Wajib Prodi',
                 $c->lecturer?->name ?: '-',
@@ -183,17 +188,30 @@ class ExportController extends Controller
 
     private function streamCsv(string $filename, array $headers, array $rows): StreamedResponse
     {
-        return response()->streamDownload(function () use ($headers, $rows) {
+        $sanitizeCell = static function (mixed $value): string|int|float {
+            if (is_int($value) || is_float($value)) {
+                return $value;
+            }
+            $str = (string) $value;
+            if ($str !== '-' && preg_match('/^[=+\-@\t\r]/', $str)) {
+                return "'" . $str;
+            }
+
+            return $str;
+        };
+
+        return response()->streamDownload(function () use ($headers, $rows, $sanitizeCell) {
             $out = fopen('php://output', 'w');
             // UTF-8 BOM so Microsoft Excel on Windows recognizes Indonesian UTF-8 columns immediately
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, $headers);
             foreach ($rows as $row) {
-                fputcsv($out, $row);
+                fputcsv($out, array_map($sanitizeCell, $row));
             }
             fclose($out);
         }, $filename, [
             'Content-Type' => 'text/csv; charset=UTF-8',
+            'X-Content-Type-Options' => 'nosniff',
         ]);
     }
 }

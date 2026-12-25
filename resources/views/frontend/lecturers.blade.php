@@ -48,16 +48,16 @@
                                     @endif
                                 </div>
                                 <div class="th-social style3">
-                                    @if ($lec->scholar_url)
-                                        <a target="_blank" href="{{ $lec->scholar_url }}" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+                                    @if ($scholarUrl = \App\Support\SafeUrl::external($lec->scholar_url))
+                                        <a target="_blank" rel="noopener noreferrer" href="{{ $scholarUrl }}" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
                                         <div class="line"></div>
                                     @endif
-                                    @if ($lec->sinta_url)
-                                        <a target="_blank" href="{{ $lec->sinta_url }}" title="SINTA"><i class="fa-solid fa-book"></i></a>
+                                    @if ($sintaUrl = \App\Support\SafeUrl::external($lec->sinta_url))
+                                        <a target="_blank" rel="noopener noreferrer" href="{{ $sintaUrl }}" title="SINTA"><i class="fa-solid fa-book"></i></a>
                                         <div class="line"></div>
                                     @endif
-                                    @if ($lec->linkedin_url)
-                                        <a target="_blank" href="{{ $lec->linkedin_url }}" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    @if ($linkedinUrl = \App\Support\SafeUrl::external($lec->linkedin_url))
+                                        <a target="_blank" rel="noopener noreferrer" href="{{ $linkedinUrl }}" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
                                     @endif
                                 </div>
                             </div>

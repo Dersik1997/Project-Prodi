@@ -106,10 +106,10 @@
             <div class="widget footer-widget">
                 <h3 class="widget_title">Jejaring Sosial</h3>
                 <div class="th-social">
-                    @if ($prodi->facebook_url)<a href="{{ $prodi->facebook_url }}" target="_blank"><i class="fab fa-facebook-f"></i></a>@endif
-                    @if ($prodi->instagram_url)<a href="{{ $prodi->instagram_url }}" target="_blank"><i class="fab fa-instagram"></i></a>@endif
-                    @if ($prodi->youtube_url)<a href="{{ $prodi->youtube_url }}" target="_blank"><i class="fab fa-youtube"></i></a>@endif
-                    @if ($prodi->linkedin_url)<a href="{{ $prodi->linkedin_url }}" target="_blank"><i class="fab fa-linkedin-in"></i></a>@endif
+                    @if ($fbUrl = \App\Support\SafeUrl::external($prodi->facebook_url))<a href="{{ $fbUrl }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>@endif
+                    @if ($igUrl = \App\Support\SafeUrl::external($prodi->instagram_url))<a href="{{ $igUrl }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>@endif
+                    @if ($ytUrl = \App\Support\SafeUrl::external($prodi->youtube_url))<a href="{{ $ytUrl }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>@endif
+                    @if ($liUrl = \App\Support\SafeUrl::external($prodi->linkedin_url))<a href="{{ $liUrl }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>@endif
                 </div>
             </div>
         </div>
@@ -139,37 +139,37 @@
             </div>
             <div class="th-mobile-menu">
                 <ul>
-                    <li><a href="{{ route('home') }}">Beranda</a></li>
-                    <li class="menu-item-has-children">
+                    <li class="{{ request()->routeIs('home') ? 'active-nav' : '' }}"><a href="{{ route('home') }}">Beranda</a></li>
+                    <li class="menu-item-has-children {{ request()->routeIs('about', 'lecturers.*', 'organization', 'facilities.*') ? 'active-nav' : '' }}">
                         <a href="{{ route('about') }}">Profil</a>
                         <ul class="sub-menu">
-                            <li><a href="{{ route('about') }}">Tentang &amp; Visi Misi</a></li>
-                            <li><a href="{{ route('lecturers.index') }}">Dosen &amp; Tenaga Pendidik</a></li>
-                            <li><a href="{{ route('organization') }}">Struktur Organisasi</a></li>
-                            <li><a href="{{ route('facilities.index') }}">Fasilitas &amp; Laboratorium</a></li>
+                            <li class="{{ request()->routeIs('about') ? 'active-nav' : '' }}"><a href="{{ route('about') }}">Tentang &amp; Visi Misi</a></li>
+                            <li class="{{ request()->routeIs('lecturers.*') ? 'active-nav' : '' }}"><a href="{{ route('lecturers.index') }}">Dosen &amp; Tenaga Pendidik</a></li>
+                            <li class="{{ request()->routeIs('organization') ? 'active-nav' : '' }}"><a href="{{ route('organization') }}">Struktur Organisasi</a></li>
+                            <li class="{{ request()->routeIs('facilities.*') ? 'active-nav' : '' }}"><a href="{{ route('facilities.index') }}">Fasilitas &amp; Laboratorium</a></li>
                         </ul>
                     </li>
-                    <li class="menu-item-has-children">
+                    <li class="menu-item-has-children {{ request()->routeIs('programs.*', 'curriculum', 'alumni.*', 'tuition.*') ? 'active-nav' : '' }}">
                         <a href="{{ route('programs.index') }}">Akademik</a>
                         <ul class="sub-menu">
-                            <li><a href="{{ route('programs.index') }}">Konsentrasi &amp; Program</a></li>
-                            <li><a href="{{ route('curriculum') }}">Kurikulum &amp; Mata Kuliah</a></li>
-                            <li><a href="{{ route('alumni.index') }}">Alumni &amp; Testimoni</a></li>
-                            <li><a href="{{ route('tuition.index') }}">Biaya &amp; Beasiswa</a></li>
+                            <li class="{{ request()->routeIs('programs.*') ? 'active-nav' : '' }}"><a href="{{ route('programs.index') }}">Konsentrasi &amp; Program</a></li>
+                            <li class="{{ request()->routeIs('curriculum') ? 'active-nav' : '' }}"><a href="{{ route('curriculum') }}">Kurikulum &amp; Mata Kuliah</a></li>
+                            <li class="{{ request()->routeIs('alumni.*') ? 'active-nav' : '' }}"><a href="{{ route('alumni.index') }}">Prestasi &amp; Alumni</a></li>
+                            <li class="{{ request()->routeIs('tuition.*') ? 'active-nav' : '' }}"><a href="{{ route('tuition.index') }}">Biaya &amp; Beasiswa</a></li>
                         </ul>
                     </li>
-                    <li><a href="{{ route('researches.index') }}">Penelitian</a></li>
-                    <li><a href="{{ route('pengabdian.index') }}">Pengabdian</a></li>
-                    <li class="menu-item-has-children">
+                    <li class="{{ request()->routeIs('researches.*') ? 'active-nav' : '' }}"><a href="{{ route('researches.index') }}">Penelitian</a></li>
+                    <li class="{{ request()->routeIs('pengabdian.*') ? 'active-nav' : '' }}"><a href="{{ route('pengabdian.index') }}">Pengabdian</a></li>
+                    <li class="menu-item-has-children {{ request()->routeIs('posts.*', 'events.*', 'faq.*') ? 'active-nav' : '' }}">
                         <a href="{{ route('posts.index') }}">Informasi</a>
                         <ul class="sub-menu">
-                            <li><a href="{{ route('posts.index') }}">Berita &amp; Pengumuman</a></li>
-                            <li><a href="{{ route('events.index') }}">Agenda Acara</a></li>
-                            <li><a href="{{ route('faq.index') }}">FAQ</a></li>
+                            <li class="{{ request()->routeIs('posts.*') ? 'active-nav' : '' }}"><a href="{{ route('posts.index') }}">Berita &amp; Pengumuman</a></li>
+                            <li class="{{ request()->routeIs('events.*') ? 'active-nav' : '' }}"><a href="{{ route('events.index') }}">Agenda Acara</a></li>
+                            <li class="{{ request()->routeIs('faq.*') ? 'active-nav' : '' }}"><a href="{{ route('faq.index') }}">FAQ</a></li>
                         </ul>
                     </li>
-                    <li><a href="{{ route('documents.index') }}">Berkas</a></li>
-                    <li><a href="{{ route('contact.index') }}">Kontak</a></li>
+                    <li class="{{ request()->routeIs('documents.*') ? 'active-nav' : '' }}"><a href="{{ route('documents.index') }}">Berkas</a></li>
+                    <li class="{{ request()->routeIs('contact.*') ? 'active-nav' : '' }}"><a href="{{ route('contact.index') }}">Kontak</a></li>
                 </ul>
             </div>
         </div>
@@ -196,22 +196,57 @@
                                 @auth
                                     <li>
                                         <i class="fa-solid fa-gauge-high"></i>
-                                        <a href="{{ route('dashboard.index') }}">Dashboard Prodi</a>
+                                        <a href="{{ route('dashboard.index') }}">Dashboard</a>
                                     </li>
                                 @else
                                     <li>
                                         <i class="fa-solid fa-user"></i>
-                                        <a href="#login-form" class="popup-content">Login Portal</a>
+                                        <a href="#login-form" class="popup-content">Portal Admin</a>
                                     </li>
                                 @endauth
                                 <li><i class="fas fa-comments"></i><a href="{{ route('faq.index') }}">FAQ</a></li>
                                 <li>
-                                    <span class="d-inline-flex align-items-center gap-1 text-white" style="font-size: 13px;">
-                                        <svg class="flag-icon" width="18" height="12" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-label="Indonesia">
-                                            <rect width="3" height="1" fill="#E70011"/>
-                                            <rect y="1" width="3" height="1" fill="#FFFFFF"/>
-                                        </svg> ID
-                                    </span>
+                                    <div class="dropdown prodi-lang-dropdown notranslate">
+                                        <button class="prodi-lang-toggle dropdown-toggle" type="button" id="prodiLangDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span id="current-lang-flag" class="d-inline-flex align-items-center">
+                                                <svg class="flag-icon" width="18" height="12" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                    <rect width="3" height="1" fill="#E70011"/>
+                                                    <rect y="1" width="3" height="1" fill="#FFFFFF"/>
+                                                </svg>
+                                            </span>
+                                            <span id="current-lang-label">ID</span>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end prodi-lang-menu" aria-labelledby="prodiLangDropdown">
+                                            <li>
+                                                <button type="button" class="prodi-lang-option active" data-lang="id" onclick="setSiteLanguage('id')">
+                                                    <span class="d-inline-flex align-items-center gap-2">
+                                                        <svg class="flag-icon" width="18" height="12" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                            <rect width="3" height="1" fill="#E70011"/>
+                                                            <rect y="1" width="3" height="1" fill="#FFFFFF"/>
+                                                        </svg>
+                                                        <span>Indonesia (ID)</span>
+                                                    </span>
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button type="button" class="prodi-lang-option" data-lang="en" onclick="setSiteLanguage('en')">
+                                                    <span class="d-inline-flex align-items-center gap-2">
+                                                        <svg class="flag-icon" width="18" height="12" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                            <clipPath id="uk-clip-menu"><rect width="60" height="30"/></clipPath>
+                                                            <g clip-path="url(#uk-clip-menu)">
+                                                                <rect width="60" height="30" fill="#012169"/>
+                                                                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                                                                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                                                                <path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/>
+                                                                <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/>
+                                                            </g>
+                                                        </svg>
+                                                        <span>English (EN)</span>
+                                                    </span>
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
                                 </li>
                             </ul>
                         </div>
@@ -239,14 +274,14 @@
                             <div class="header-info-item">
                                 <div class="header-info-icon"><i class="fa-solid fa-location-dot"></i></div>
                                 <div class="header-info-content">
-                                    <span class="header-info-text">Alamat Kampus</span>
+                                    <span class="header-info-text">Sekretariat Prodi</span>
                                     <h3 class="header-info-title"><a href="{{ route('contact.index') }}">{{ $prodi->address }}</a></h3>
                                 </div>
                             </div>
                             <div class="header-info-item">
                                 <div class="header-info-icon"><i class="fa-solid fa-envelope"></i></div>
                                 <div class="header-info-content">
-                                    <span class="header-info-text">Email Resmi</span>
+                                    <span class="header-info-text">Email</span>
                                     <h3 class="header-info-title"><a href="mailto:{{ $prodi->email }}">{{ $prodi->email }}</a></h3>
                                 </div>
                             </div>
@@ -254,7 +289,8 @@
                                 <div class="header-info-icon"><i class="fa-solid fa-phone"></i></div>
                                 <div class="header-info-content">
                                     <span class="header-info-text">Layanan Prodi</span>
-                                    <h3 class="header-info-title"><a href="tel:{{ $prodi->phone }}">{{ $prodi->phone }}</a></h3>
+                                    @php $displayPhone = $prodi->phone ?: $prodi->whatsapp; @endphp
+                                    <h3 class="header-info-title"><a href="tel:{{ $displayPhone }}">{{ $displayPhone }}</a></h3>
                                 </div>
                             </div>
                         </div>
@@ -294,50 +330,51 @@
                                             <li class="menu-item-has-children {{ request()->routeIs('about', 'lecturers.*', 'organization', 'facilities.*') ? 'active-nav' : '' }}">
                                                 <a href="{{ route('about') }}">Profil</a>
                                                 <ul class="sub-menu">
-                                                    <li><a href="{{ route('about') }}">Tentang &amp; Visi Misi</a></li>
-                                                    <li><a href="{{ route('lecturers.index') }}">Dosen &amp; Tenaga Pendidik</a></li>
-                                                    <li><a href="{{ route('organization') }}">Struktur Organisasi</a></li>
-                                                    <li><a href="{{ route('facilities.index') }}">Fasilitas &amp; Laboratorium</a></li>
+                                                    <li class="{{ request()->routeIs('about') ? 'active-nav' : '' }}"><a href="{{ route('about') }}">Tentang &amp; Visi Misi</a></li>
+                                                    <li class="{{ request()->routeIs('lecturers.*') ? 'active-nav' : '' }}"><a href="{{ route('lecturers.index') }}">Dosen &amp; Tenaga Pendidik</a></li>
+                                                    <li class="{{ request()->routeIs('organization') ? 'active-nav' : '' }}"><a href="{{ route('organization') }}">Struktur Organisasi</a></li>
+                                                    <li class="{{ request()->routeIs('facilities.*') ? 'active-nav' : '' }}"><a href="{{ route('facilities.index') }}">Fasilitas &amp; Laboratorium</a></li>
                                                 </ul>
                                             </li>
                                             <li class="menu-item-has-children {{ request()->routeIs('programs.*', 'curriculum', 'alumni.*', 'tuition.*') ? 'active-nav' : '' }}">
                                                 <a href="{{ route('programs.index') }}">Akademik</a>
                                                 <ul class="sub-menu">
-                                                    <li><a href="{{ route('programs.index') }}">Konsentrasi &amp; Program</a></li>
-                                                    <li><a href="{{ route('curriculum') }}">Kurikulum &amp; Silabus</a></li>
-                                                    <li><a href="{{ route('lecturers.index') }}">Daftar Dosen</a></li>
-                                                    <li><a href="{{ route('alumni.index') }}">Alumni &amp; Testimoni</a></li>
-                                                    <li><a href="{{ route('tuition.index') }}">Biaya &amp; Beasiswa</a></li>
+                                                    <li class="{{ request()->routeIs('programs.*') ? 'active-nav' : '' }}"><a href="{{ route('programs.index') }}">Konsentrasi &amp; Program</a></li>
+                                                    <li class="{{ request()->routeIs('curriculum') ? 'active-nav' : '' }}"><a href="{{ route('curriculum') }}">Kurikulum &amp; Silabus</a></li>
+                                                    <li class="{{ request()->routeIs('alumni.*') ? 'active-nav' : '' }}"><a href="{{ route('alumni.index') }}">Prestasi &amp; Alumni</a></li>
+                                                    <li class="{{ request()->routeIs('tuition.*') ? 'active-nav' : '' }}"><a href="{{ route('tuition.index') }}">Biaya &amp; Beasiswa</a></li>
                                                 </ul>
                                             </li>
                                             <li class="menu-item-has-children {{ request()->routeIs('researches.*') ? 'active-nav' : '' }}">
                                                 <a href="{{ route('researches.index') }}">Penelitian</a>
                                                 <ul class="sub-menu">
-                                                    <li><a href="{{ route('researches.index') }}">Daftar Penelitian</a></li>
-                                                    <li><a href="{{ route('researches.index', ['category' => 'Publikasi Jurnal Internasional']) }}">Publikasi &amp; Jurnal</a></li>
+                                                    <li class="{{ request()->routeIs('researches.*') && request('category') === 'Hibah Kemdiktisaintek' ? 'active-nav' : '' }}"><a href="{{ route('researches.index', ['category' => 'Hibah Kemdiktisaintek']) }}">Hibah Riset Kompetitif</a></li>
+                                                    <li class="{{ request()->routeIs('researches.*') && request('category') === 'Publikasi Jurnal Internasional' ? 'active-nav' : '' }}"><a href="{{ route('researches.index', ['category' => 'Publikasi Jurnal Internasional']) }}">Jurnal SINTA &amp; Scopus</a></li>
+                                                    <li class="{{ request()->routeIs('researches.*') && request('category') === 'Inovasi Mahasiswa & Dosen' ? 'active-nav' : '' }}"><a href="{{ route('researches.index', ['category' => 'Inovasi Mahasiswa & Dosen']) }}">Inovasi Dosen &amp; Mahasiswa</a></li>
                                                 </ul>
                                             </li>
                                             <li class="menu-item-has-children {{ request()->routeIs('pengabdian.*') ? 'active-nav' : '' }}">
                                                 <a href="{{ route('pengabdian.index') }}">Pengabdian</a>
                                                 <ul class="sub-menu">
-                                                    <li><a href="{{ route('pengabdian.index') }}">Pengabdian Masyarakat (PkM)</a></li>
-                                                    <li><a href="{{ route('events.index') }}">Semua Kegiatan</a></li>
+                                                    <li class="{{ request()->routeIs('pengabdian.*') && request('q') === 'UMKM' ? 'active-nav' : '' }}"><a href="{{ route('pengabdian.index', ['q' => 'UMKM']) }}">Pemberdayaan UMKM &amp; Mitra</a></li>
+                                                    <li class="{{ request()->routeIs('pengabdian.*') && request('q') === 'Pelatihan' ? 'active-nav' : '' }}"><a href="{{ route('pengabdian.index', ['q' => 'Pelatihan']) }}">Literasi Digital &amp; Keamanan</a></li>
+                                                    <li class="{{ request()->routeIs('pengabdian.*') && !request('q') ? 'active-nav' : '' }}"><a href="{{ route('pengabdian.index') }}">Teknologi Tepat Guna</a></li>
                                                 </ul>
                                             </li>
                                             <li class="menu-item-has-children {{ request()->routeIs('posts.*', 'events.*', 'faq.*') ? 'active-nav' : '' }}">
                                                 <a href="{{ route('posts.index') }}">Informasi</a>
                                                 <ul class="sub-menu">
-                                                    <li><a href="{{ route('posts.index') }}">Berita &amp; Artikel</a></li>
-                                                    <li><a href="{{ route('events.index', ['type' => 'agenda']) }}">Agenda Acara</a></li>
-                                                    <li><a href="{{ route('faq.index') }}">Tanya Jawab (FAQ)</a></li>
+                                                    <li class="{{ request()->routeIs('posts.*') ? 'active-nav' : '' }}"><a href="{{ route('posts.index') }}">Berita &amp; Artikel</a></li>
+                                                    <li class="{{ request()->routeIs('events.*') ? 'active-nav' : '' }}"><a href="{{ route('events.index') }}">Agenda Acara</a></li>
+                                                    <li class="{{ request()->routeIs('faq.*') ? 'active-nav' : '' }}"><a href="{{ route('faq.index') }}">Tanya Jawab (FAQ)</a></li>
                                                 </ul>
                                             </li>
                                             <li class="menu-item-has-children {{ request()->routeIs('documents.*') ? 'active-nav' : '' }}">
                                                 <a href="{{ route('documents.index') }}">Berkas</a>
                                                 <ul class="sub-menu">
-                                                    <li><a href="{{ route('documents.index', ['kategori' => 'pedoman']) }}">Pedoman Akademik</a></li>
-                                                    <li><a href="{{ route('documents.index', ['kategori' => 'formulir']) }}">Formulir &amp; Dokumen</a></li>
-                                                    <li><a href="{{ route('documents.index', ['kategori' => 'akreditasi']) }}">Dokumen SK &amp; Akreditasi</a></li>
+                                                    <li class="{{ request()->routeIs('documents.*') && request('kategori') === 'pedoman' ? 'active-nav' : '' }}"><a href="{{ route('documents.index', ['kategori' => 'pedoman']) }}">Pedoman Akademik</a></li>
+                                                    <li class="{{ request()->routeIs('documents.*') && request('kategori') === 'formulir' ? 'active-nav' : '' }}"><a href="{{ route('documents.index', ['kategori' => 'formulir']) }}">Formulir &amp; Dokumen</a></li>
+                                                    <li class="{{ request()->routeIs('documents.*') && request('kategori') === 'akreditasi' ? 'active-nav' : '' }}"><a href="{{ route('documents.index', ['kategori' => 'akreditasi']) }}">Dokumen SK &amp; Akreditasi</a></li>
                                                 </ul>
                                             </li>
                                             <li class="{{ request()->routeIs('contact.*') ? 'active-nav' : '' }}">
@@ -388,6 +425,8 @@
 
     @yield('content')
 
+    @include('frontend.partials.marquee')
+
     <!-- Footer Area -->
     <footer class="footer-wrapper footer-default footer-overlay">
         <div class="footer-top">
@@ -402,14 +441,6 @@
                                     <div style="font-size: 13px; opacity: 0.82;">{{ $prodi->faculty }} — {{ $prodi->university }}</div>
                                 </div>
                             </a>
-                        </div>
-                    </div>
-                    <div class="col-xl-auto">
-                        <div class="client-group-wrap z-index-common">
-                            <img src="{{ asset('assets/img/normal/client-group1.png') }}" alt="Sivitas">
-                            <h4 class="title">Butuh informasi pendaftaran?
-                                <a href="{{ route('contact.index') }}"><img src="{{ asset('assets/img/icon/chat2.svg') }}" alt=""> <span class="text-theme">Hubungi</span></a> kami
-                            </h4>
                         </div>
                     </div>
                 </div>
@@ -429,6 +460,9 @@
                                     </a>
                                     <a href="mailto:{{ $prodi->email }}">
                                         <span class="footer-info-icon"><i class="fa-solid fa-envelope"></i></span> {{ $prodi->email }}
+                                    </a>
+                                    <a href="{{ route('contact.index') }}">
+                                        <span class="footer-info-icon"><i class="fa-solid fa-comments"></i></span> Hubungi Kami
                                     </a>
                                 </div>
                             </div>
@@ -463,19 +497,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 col-xl-auto">
-                        <div class="widget th-widget-instagram footer-widget">
-                            <h3 class="widget_title">Galeri Kampus</h3>
-                            <div class="instagram-feeds">
-                                @for ($i = 1; $i <= 9; $i++)
-                                    <div class="insta-thumb">
-                                        <img src="{{ asset("assets/img/widget/insta-feed-1-{$i}.jpg") }}" alt="Galeri {{ $i }}">
-                                        <a href="{{ asset("assets/img/widget/insta-feed-1-{$i}.jpg") }}" class="insta-btn popup-image"><i class="fab fa-instagram"></i></a>
-                                    </div>
-                                @endfor
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -488,12 +509,11 @@
                         </p>
                     </div>
                     <div class="col-lg-6 text-lg-end text-center">
-                        <div class="footer-links">
-                            <ul>
-                                <li><a href="{{ route('documents.index', ['kategori' => 'akreditasi']) }}">Akreditasi</a></li>
-                                <li><a href="{{ route('faq.index') }}">FAQ</a></li>
-                                <li><a href="{{ route('login') }}">Portal Admin</a></li>
-                            </ul>
+                        <div class="th-social d-inline-flex align-items-center gap-2">
+                            <a href="{{ \App\Support\SafeUrl::external($prodi->facebook_url) ?: 'https://facebook.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="border-radius: 50%;"><i class="fab fa-facebook-f"></i></a>
+                            <a href="{{ \App\Support\SafeUrl::external($prodi->instagram_url) ?: 'https://instagram.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="border-radius: 50%;"><i class="fab fa-instagram"></i></a>
+                            <a href="{{ \App\Support\SafeUrl::external($prodi->youtube_url) ?: 'https://youtube.com' }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="border-radius: 50%;"><i class="fab fa-youtube"></i></a>
+                            <a href="{{ \App\Support\SafeUrl::external($prodi->linkedin_url) ?: 'https://linkedin.com' }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="border-radius: 50%;"><i class="fab fa-linkedin-in"></i></a>
                         </div>
                     </div>
                 </div>
@@ -522,14 +542,14 @@
                     <div class="row">
                         <div class="form-group col-12">
                             <label>Email Institusi</label>
-                            <input type="email" class="form-control" name="email" placeholder="informatika@ummi.ac.id" required>
+                            <input type="email" class="form-control" name="email" placeholder="Masukkan email" required>
                         </div>
                         <div class="form-group col-12">
                             <label>Kata Sandi</label>
                             <input type="password" class="form-control" name="password" placeholder="Masukkan kata sandi" required>
                         </div>
-                        <div class="form-btn mb-20 col-12">
-                            <button type="submit" class="th-btn btn-fw th-radius2">Masuk ke Dashboard</button>
+                        <div class="form-btn mb-20 col-12 text-center">
+                            <button type="submit" class="th-btn th-radius2 d-inline-flex align-items-center justify-content-center mx-auto">Masuk ke Dashboard</button>
                         </div>
                     </div>
                     <div class="text-center">
@@ -554,6 +574,75 @@
     <script src="{{ asset('assets/js/SplitText.min.js') }}"></script>
     <script src="{{ asset('assets/js/lenis.min.js') }}"></script>
     <script src="{{ asset('assets/js/main.js') }}"></script>
+    <div id="google_translate_element" class="d-none"></div>
+    <script>
+        function getGoogTransLang() {
+            var match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+            if (!match) return 'id';
+            var parts = decodeURIComponent(match[1]).split('/');
+            return parts[2] === 'en' ? 'en' : 'id';
+        }
+
+        function updateLangButtons(lang) {
+            document.querySelectorAll('.prodi-lang-option').forEach(function (btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+            var labelEl = document.getElementById('current-lang-label');
+            var flagEl = document.getElementById('current-lang-flag');
+            if (labelEl) labelEl.textContent = lang.toUpperCase();
+            if (flagEl) {
+                flagEl.innerHTML = lang === 'en'
+                    ? '<svg class="flag-icon" width="18" height="12" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>'
+                    : '<svg class="flag-icon" width="18" height="12" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="3" height="1" fill="#E70011"/><rect y="1" width="3" height="1" fill="#FFFFFF"/></svg>';
+            }
+        }
+
+        function setSiteLanguage(lang) {
+            var host = window.location.hostname;
+            if (lang === 'en') {
+                document.cookie = 'googtrans=/id/en; path=/';
+                if (host && host !== 'localhost') {
+                    document.cookie = 'googtrans=/id/en; path=/; domain=' + host;
+                }
+            } else {
+                document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                document.cookie = 'googtrans=/id/id; path=/';
+                if (host && host !== 'localhost') {
+                    document.cookie = 'googtrans=; path=/; domain=' + host + '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                }
+            }
+            updateLangButtons(lang);
+
+            var select = document.querySelector('.goog-te-combo');
+            if (select && lang === 'en') {
+                select.value = 'en';
+                select.dispatchEvent(new Event('change'));
+            } else {
+                window.location.reload();
+            }
+        }
+
+        function googleTranslateElementInit() {
+            if (typeof google === 'undefined' || !google.translate) return;
+            new google.translate.TranslateElement({
+                pageLanguage: 'id',
+                includedLanguages: 'id,en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var currentLang = getGoogTransLang();
+            updateLangButtons(currentLang);
+            if (currentLang === 'en' || !document.getElementById('gt-script')) {
+                var s = document.createElement('script');
+                s.id = 'gt-script';
+                s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+                s.async = true;
+                document.body.appendChild(s);
+            }
+        });
+    </script>
     @stack('scripts')
 </body>
 

@@ -97,7 +97,7 @@ class DocumentController extends Controller
             'document_number' => ['nullable', 'string', 'max:120'],
             'category' => ['required', 'in:pedoman,formulir,akreditasi,kurikulum'],
             'description' => ['nullable', 'string'],
-            'external_url' => ['nullable', 'string', 'max:255'],
+            'external_url' => ['nullable', 'url', 'max:255'],
             'published_year' => ['required', 'integer', 'min:2000', 'max:2100'],
             'document_file' => [$isCreating ? 'required_without:external_url' : 'nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,zip', 'max:10240'],
         ]);

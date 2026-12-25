@@ -1,22 +1,26 @@
 @extends('frontend.layouts.app')
 
-@section('title', ($isPengabdianPage ? 'Pengabdian Masyarakat (PkM)' : 'Agenda & Kegiatan') . ' — ' . $prodi->short_name)
+@section('title', 'Agenda Akademik — ' . $prodi->short_name)
 
 @section('content')
     @include('frontend.partials.breadcrumb', [
-        'title' => $isPengabdianPage ? 'Pengabdian Masyarakat (PkM)' : 'Agenda & Kegiatan Prodi',
+        'title' => 'Agenda Akademik Prodi',
     ])
 
     <section class="event-area-1 position-relative space" id="event-sec">
         <div class="container th-container4">
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-40 gap-3">
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="{{ route('events.index') }}" class="th-btn {{ !$activeType ? '' : 'style-border1' }}">Semua Kegiatan</a>
-                    <a href="{{ route('events.index', ['type' => 'agenda']) }}" class="th-btn {{ $activeType === 'agenda' ? '' : 'style-border1' }}">Agenda Akademik</a>
-                    <a href="{{ route('pengabdian.index') }}" class="th-btn {{ $activeType === 'pengabdian' ? '' : 'style-border1' }}">Pengabdian Masyarakat (PkM)</a>
+                    <a href="{{ route('events.index') }}" class="th-btn {{ !$activeCategory ? '' : 'style-border1' }}">Semua Agenda</a>
+                    @foreach ($agendaCategories as $cat)
+                        <a href="{{ route('events.index', ['kategori' => $cat]) }}" class="th-btn {{ $activeCategory === $cat ? '' : 'style-border1' }}">{{ $cat }}</a>
+                    @endforeach
                 </div>
-                <form action="{{ $isPengabdianPage ? route('pengabdian.index') : route('events.index') }}" method="GET" class="d-flex gap-2">
-                    <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari kegiatan...">
+                <form action="{{ route('events.index') }}" method="GET" class="d-flex gap-2">
+                    @if ($activeCategory)
+                        <input type="hidden" name="kategori" value="{{ $activeCategory }}">
+                    @endif
+                    <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari agenda...">
                     <button type="submit" class="th-btn">Cari</button>
                 </form>
             </div>

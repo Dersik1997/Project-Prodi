@@ -528,9 +528,9 @@
                     formMessages.addClass("error");
                     // Set the message text.
                     if (data.responseText !== "") {
-                        formMessages.html(data.responseText);
+                        formMessages.text(data.responseText);
                     } else {
-                        formMessages.html(
+                        formMessages.text(
                             "Oops! An error occured and your message could not be sent."
                         );
                     }

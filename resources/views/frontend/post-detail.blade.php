@@ -53,6 +53,11 @@
                                     </div>
                                 </div>
                             @endif
+
+                            @include('frontend.partials.share-buttons', [
+                                'shareTitle' => $post->title,
+                                'shareUrl' => request()->fullUrl(),
+                            ])
                         </div>
                     </div>
 

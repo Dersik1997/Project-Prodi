@@ -7,13 +7,13 @@
 
     <section class="overflow-hidden space-top" id="service-sec">
         <div class="container th-container4">
-            <div class="row gy-4 justify-content-center">
-                <div class="col-xl-4 col-md-6">
-                    <div class="service-card">
-                        <div class="box-content">
+            <div class="row gy-4 justify-content-center align-items-stretch">
+                <div class="col-xl-4 col-md-6 d-flex">
+                    <div class="service-card h-100 w-100">
+                        <div class="box-content d-flex flex-column h-100">
                             <h3 class="box-title"><a href="{{ route('researches.index', ['category' => 'Hibah Kemdiktisaintek']) }}">Hibah Riset Kompetitif</a></h3>
                             <p class="box-text">Pendanaan riset nasional DRTPM Kemdiktisaintek dan kolaborasi daerah.</p>
-                            <a href="{{ route('researches.index', ['category' => 'Hibah Kemdiktisaintek']) }}" class="icon-btn"><i class="fa-light fa-arrow-right"></i></a>
+                            <a href="{{ route('researches.index', ['category' => 'Hibah Kemdiktisaintek']) }}" class="icon-btn mt-auto"><i class="fa-light fa-arrow-right"></i></a>
                         </div>
                         <div class="box-wrapp">
                             <div class="box-icon"><img src="{{ asset('assets/img/icon/service_card_1_1.svg') }}" alt="Icon"></div>
@@ -21,12 +21,12 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-xl-4 col-md-6">
-                    <div class="service-card">
-                        <div class="box-content">
+                <div class="col-xl-4 col-md-6 d-flex">
+                    <div class="service-card h-100 w-100">
+                        <div class="box-content d-flex flex-column h-100">
                             <h3 class="box-title"><a href="{{ route('researches.index', ['category' => 'Publikasi Jurnal Internasional']) }}">Jurnal SINTA &amp; Scopus</a></h3>
                             <p class="box-text">Publikasi hasil riset pada jurnal nasional terakreditasi dan internasional bereputasi.</p>
-                            <a href="{{ route('researches.index', ['category' => 'Publikasi Jurnal Internasional']) }}" class="icon-btn"><i class="fa-light fa-arrow-right"></i></a>
+                            <a href="{{ route('researches.index', ['category' => 'Publikasi Jurnal Internasional']) }}" class="icon-btn mt-auto"><i class="fa-light fa-arrow-right"></i></a>
                         </div>
                         <div class="box-wrapp">
                             <div class="box-icon"><img src="{{ asset('assets/img/icon/service_card_1_2.svg') }}" alt="Icon"></div>
@@ -34,12 +34,12 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-xl-4 col-md-6">
-                    <div class="service-card">
-                        <div class="box-content">
+                <div class="col-xl-4 col-md-6 d-flex">
+                    <div class="service-card h-100 w-100">
+                        <div class="box-content d-flex flex-column h-100">
                             <h3 class="box-title"><a href="{{ route('researches.index', ['category' => 'Inovasi Mahasiswa & Dosen']) }}">Inovasi Dosen &amp; Mahasiswa</a></h3>
                             <p class="box-text">Hilirisasi purwarupa perangkat lunak, AI, dan IoT bersama mitra pengguna.</p>
-                            <a href="{{ route('researches.index', ['category' => 'Inovasi Mahasiswa & Dosen']) }}" class="icon-btn"><i class="fa-light fa-arrow-right"></i></a>
+                            <a href="{{ route('researches.index', ['category' => 'Inovasi Mahasiswa & Dosen']) }}" class="icon-btn mt-auto"><i class="fa-light fa-arrow-right"></i></a>
                         </div>
                         <div class="box-wrapp">
                             <div class="box-icon"><img src="{{ asset('assets/img/icon/service_card_1_3.svg') }}" alt="Icon"></div>

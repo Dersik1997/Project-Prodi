@@ -96,7 +96,7 @@ class AuthController extends Controller
             'phone' => ['nullable', 'string', 'max:30'],
             'avatar' => ['nullable', 'image', 'max:2048'],
             'current_password' => ['nullable', 'required_with:new_password', 'string'],
-            'new_password' => ['nullable', 'confirmed', Password::min(6)],
+            'new_password' => ['nullable', 'confirmed', Password::min(8)],
         ]);
 
         if (! empty($validated['new_password'])) {

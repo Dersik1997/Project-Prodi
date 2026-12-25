@@ -113,17 +113,31 @@ class FrontendController extends Controller
             ->with(['lecturer', 'program'])
             ->when($request->filled('q'), function ($q) use ($request) {
                 $term = '%' . trim($request->q) . '%';
-                $q->where(fn ($sub) => $sub->where('code', 'like', $term)->orWhere('name', 'like', $term));
+                $q->where(fn ($sub) => $sub->where('code', 'like', $term)
+                    ->orWhere('name', 'like', $term)
+                    ->orWhere('english_name', 'like', $term)
+                    ->orWhere('knowledge_area', 'like', $term));
             })
             ->when($request->filled('category'), fn ($q) => $q->where('category', $request->category))
+            ->when($request->filled('sifat'), fn ($q) => $q->where('course_nature', $request->sifat))
+            ->when($request->filled('rumpun'), fn ($q) => $q->where('knowledge_area', $request->rumpun))
             ->orderBy('semester')
             ->orderBy('code')
             ->get();
 
         $groupedBySemester = $courses->groupBy('semester');
         $programs = Program::where('is_active', true)->orderBy('sort_order')->get();
+        $knowledgeAreas = Curriculum::where('is_active', true)
+            ->whereNotNull('knowledge_area')
+            ->where('knowledge_area', '!=', '')
+            ->distinct()
+            ->orderBy('knowledge_area')
+            ->pluck('knowledge_area');
 
-        return view('frontend.curriculum', compact('courses', 'groupedBySemester', 'programs'));
+        $cplPath = database_path('data/kurikulum_cpl.json');
+        $cpls = file_exists($cplPath) ? (json_decode(file_get_contents($cplPath), true) ?: []) : [];
+
+        return view('frontend.curriculum', compact('courses', 'groupedBySemester', 'programs', 'knowledgeAreas', 'cpls'));
     }
 
     public function researches(Request $request): View
@@ -164,16 +178,32 @@ class FrontendController extends Controller
 
     public function pengabdian(Request $request): View
     {
-        return $this->renderEventsPage($request, 'pengabdian');
+        $items = Event::query()
+            ->where('type', 'pengabdian')
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $term = '%' . trim($request->q) . '%';
+                $q->where(fn ($sub) => $sub
+                    ->where('title', 'like', $term)
+                    ->orWhere('location', 'like', $term)
+                    ->orWhere('organizer', 'like', $term)
+                    ->orWhere('speaker', 'like', $term)
+                    ->orWhere('excerpt', 'like', $term));
+            })
+            ->orderByDesc('event_date')
+            ->paginate(9)
+            ->withQueryString();
+
+        return view('frontend.pengabdian', compact('items'));
     }
 
     private function renderEventsPage(Request $request, ?string $forcedType): View
     {
-        $activeType = $forcedType ?: $request->input('type');
+        $activeCategory = $request->input('kategori');
 
         $events = Event::query()
             ->where('status', '!=', 'draft')
-            ->when($activeType, fn ($q) => $q->where('type', $activeType))
+            ->where('type', $forcedType ?: 'agenda')
+            ->when($activeCategory, fn ($q) => $q->where('category_label', 'like', '%' . $activeCategory . '%'))
             ->when($request->filled('q'), fn ($q) => $q->where('title', 'like', '%' . trim($request->q) . '%'))
             ->orderByDesc('event_date')
             ->paginate(8)
@@ -181,8 +211,8 @@ class FrontendController extends Controller
 
         return view('frontend.events', [
             'events' => $events,
-            'activeType' => $activeType,
-            'isPengabdianPage' => $forcedType === 'pengabdian',
+            'activeCategory' => $activeCategory,
+            'agendaCategories' => ['Kuliah Umum', 'Kuliah Tamu', 'Seminar', 'Workshop', 'Bootcamp'],
         ]);
     }
 
@@ -238,19 +268,23 @@ class FrontendController extends Controller
             return back()->with('success', 'Terima kasih, komentar Anda telah berhasil dikirim.');
         }
 
+        $clean = static fn (?string $val): ?string => $val === null
+            ? null
+            : trim((string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', strip_tags($val)));
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:150'],
-            'website' => ['nullable', 'string', 'max:200'],
+            'website' => ['nullable', 'url', 'max:200'],
             'comment' => ['required', 'string', 'max:1500'],
         ]);
 
         PostComment::create([
             'post_id' => $post->id,
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'website' => $validated['website'] ?? null,
-            'comment' => $validated['comment'],
+            'name' => (string) $clean($validated['name']),
+            'email' => trim(strtolower($validated['email'])),
+            'website' => $clean($validated['website'] ?? null),
+            'comment' => (string) $clean($validated['comment']),
             'is_approved' => true,
         ]);
 
@@ -278,20 +312,25 @@ class FrontendController extends Controller
         abort_unless($document->is_active, 404);
         $document->increment('download_count');
 
-        $fullPath = $document->file_path ? public_path($document->file_path) : null;
-        if ($fullPath && is_file($fullPath)) {
-            $ext = strtolower($document->file_type ?: pathinfo($fullPath, PATHINFO_EXTENSION) ?: 'pdf');
-            $mime = $ext === 'pdf' ? 'application/pdf' : 'application/octet-stream';
+        if ($document->file_path && ! str_contains($document->file_path, '..')) {
+            $publicRoot = realpath(public_path());
+            $fullPath = realpath(public_path($document->file_path));
+            if ($publicRoot && $fullPath && str_starts_with($fullPath, $publicRoot . DIRECTORY_SEPARATOR) && is_file($fullPath)) {
+                $ext = strtolower($document->file_type ?: pathinfo($fullPath, PATHINFO_EXTENSION) ?: 'pdf');
+                $ext = preg_replace('/[^a-z0-9]/', '', $ext) ?: 'pdf';
+                $mime = $ext === 'pdf' ? 'application/pdf' : 'application/octet-stream';
 
-            return response()->streamDownload(function () use ($fullPath) {
-                readfile($fullPath);
-            }, $document->slug . '.' . $ext, [
-                'Content-Type' => $mime,
-            ]);
+                return response()->streamDownload(function () use ($fullPath) {
+                    readfile($fullPath);
+                }, $document->slug . '.' . $ext, [
+                    'Content-Type' => $mime,
+                    'X-Content-Type-Options' => 'nosniff',
+                ]);
+            }
         }
 
-        if ($document->external_url) {
-            return redirect()->away($document->external_url);
+        if ($safeExternal = \App\Support\SafeUrl::external($document->external_url)) {
+            return redirect()->away($safeExternal);
         }
 
         return back()->with('error', 'Berkas fisik belum tersedia.');
@@ -469,8 +508,22 @@ class FrontendController extends Controller
             'message' => ['nullable', 'string', 'max:2000'],
         ]);
 
+        $sanitize = static fn (?string $val): ?string => $val === null
+            ? null
+            : trim((string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', strip_tags($val)));
+
         AdmissionInquiry::create([
-            ...$validated,
+            'first_name' => (string) $sanitize($validated['first_name']),
+            'last_name' => $sanitize($validated['last_name'] ?? null),
+            'email' => trim(strtolower($validated['email'])),
+            'phone' => (string) $sanitize($validated['phone']),
+            'birth_date' => $validated['birth_date'] ?? null,
+            'origin_school' => $sanitize($validated['origin_school'] ?? null),
+            'city' => $sanitize($validated['city'] ?? null),
+            'postal_code' => $sanitize($validated['postal_code'] ?? null),
+            'address' => $sanitize($validated['address'] ?? null),
+            'program_interest' => $sanitize($validated['program_interest'] ?? null),
+            'message' => $sanitize($validated['message'] ?? null),
             'status' => 'baru',
         ]);
 

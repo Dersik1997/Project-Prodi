@@ -57,7 +57,7 @@ class PostController extends Controller
         $data = $this->validatedData($request);
         $data['slug'] = $this->uniqueSlug(Post::class, $data['title']);
         $data['user_id'] = Auth::id();
-        $data['published_at'] = $data['published_at'] ?: now();
+        $data['published_at'] = ($data['published_at'] ?? null) ?: now();
 
         if ($request->hasFile('image_file')) {
             $data['image'] = $this->uploadPublicFile($request->file('image_file'), 'posts')['path'];

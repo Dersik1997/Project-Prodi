@@ -18,6 +18,7 @@ class Curriculum extends Model
             'credits_theory' => 'integer',
             'credits_lab' => 'integer',
             'total_credits' => 'integer',
+            'cpl_codes' => 'array',
             'is_active' => 'boolean',
         ];
     }
