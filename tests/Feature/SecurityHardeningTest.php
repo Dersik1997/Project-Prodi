@@ -78,7 +78,7 @@ class SecurityHardeningTest extends TestCase
 
     public function test_upload_rejects_svg_and_php_payloads(): void
     {
-        $admin = User::where('email', 'informatika@ummi.ac.id')->firstOrFail();
+        $admin = User::where('email', 'ti@ummi.ac.id')->firstOrFail();
         $this->actingAs($admin);
 
         $phpUpload = UploadedFile::fake()->create('shell.php', 10, 'application/x-httpd-php');
@@ -101,7 +101,7 @@ class SecurityHardeningTest extends TestCase
 
     public function test_csv_export_neutralizes_formula_injection(): void
     {
-        $admin = User::where('email', 'informatika@ummi.ac.id')->firstOrFail();
+        $admin = User::where('email', 'ti@ummi.ac.id')->firstOrFail();
         $this->actingAs($admin);
 
         ContactMessage::create([

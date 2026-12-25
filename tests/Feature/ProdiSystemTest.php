@@ -137,11 +137,11 @@ class ProdiSystemTest extends TestCase
 
         // Login via AuthController
         $this->post(route('login.attempt'), [
-            'email' => 'informatika@ummi.ac.id',
-            'password' => 'TI@ummi1306',
+            'email' => 'ti@ummi.ac.id',
+            'password' => '@TIunggul',
         ])->assertRedirect(route('dashboard.index'));
 
-        $admin = User::where('email', 'informatika@ummi.ac.id')->firstOrFail();
+        $admin = User::where('email', 'ti@ummi.ac.id')->firstOrFail();
         $this->actingAs($admin);
 
         $dashboardIndexPages = [

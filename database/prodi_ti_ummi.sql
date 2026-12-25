@@ -8,7 +8,7 @@ SET FOREIGN_KEY_CHECKS=0;
 
 -- Data tabel `users` (1 baris)
 TRUNCATE TABLE `users`;
-INSERT INTO `users` (`id`, `name`, `email`, `role`, `position`, `nidn`, `phone`, `avatar`, `is_active`, `last_login_at`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES (4, 'Admin Teknik Informatika UMMI', 'informatika@ummi.ac.id', 'superadmin', 'Administrator Program Studi Teknik Informatika', '0412089101', '085122022204', 'uploads/avatars/chatgpt-image-aug-5-2026-05-50-51-am-epaklp.png', 1, '2026-12-25 06:49:10', NULL, '$2y$12$r6/A/Tpn0p.2mR74CnhFPOEXmoOdrQ2ZF2VYShtVMIvrCAd7NbcRy', NULL, '2026-12-24 23:38:49', '2026-12-25 06:53:58');
+INSERT INTO `users` (`id`, `name`, `email`, `role`, `position`, `nidn`, `phone`, `avatar`, `is_active`, `last_login_at`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES (4, 'Admin Teknik Informatika UMMI', 'ti@ummi.ac.id', 'superadmin', 'Administrator Program Studi Teknik Informatika', '0412089101', '085122022204', 'uploads/avatars/chatgpt-image-aug-5-2026-05-50-51-am-epaklp.png', 1, '2026-12-25 06:49:10', NULL, '$2y$12$bV67JqHrXBynmBmmhSxvyuiCM56QzEcBCZsLDw406xWZieZr2t046', NULL, '2026-12-24 23:38:49', '2026-12-25 09:39:59');
 
 -- Data tabel `prodi_profiles` (1 baris)
 TRUNCATE TABLE `prodi_profiles`;

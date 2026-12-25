@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Buat 1 Akun Admin Utama Sistem
         $superadmin = User::updateOrCreate(
-            ['email' => 'informatika@ummi.ac.id'],
+            ['email' => 'ti@ummi.ac.id'],
             [
                 'name' => 'Admin Teknik Informatika UMMI',
                 'role' => 'superadmin',
@@ -41,7 +41,7 @@ class DatabaseSeeder extends Seeder
                 'avatar' => 'assets/img/blog/author.png',
                 'is_active' => true,
                 'last_login_at' => now()->subMinutes(15),
-                'password' => Hash::make('TI@ummi1306'),
+                'password' => Hash::make('@TIunggul'),
             ]
         );
         User::where('id', '!=', $superadmin->id)->delete();
