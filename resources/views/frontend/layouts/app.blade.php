@@ -448,8 +448,8 @@
         </div>
         <div class="container">
             <div class="widget-area">
-                <div class="row justify-content-between">
-                    <div class="col-md-6 col-xl-auto">
+                <div class="row gy-4 gx-lg-5">
+                    <div class="col-md-12 col-lg-5">
                         <div class="widget footer-widget">
                             <div class="th-widget-about">
                                 <h3 class="widget_title">Tentang {{ $prodi->short_name }}</h3>
@@ -468,7 +468,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-6 col-xl-auto">
+                    <div class="col-sm-6 col-lg-3">
                         <div class="widget widget_nav_menu footer-widget">
                             <h3 class="widget_title">Navigasi</h3>
                             <div class="menu-all-pages-container">
@@ -483,13 +483,13 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-6 col-xl-auto">
+                    <div class="col-sm-6 col-lg-4">
                         <div class="widget widget_nav_menu footer-widget">
                             <h3 class="widget_title">Konsentrasi Studi</h3>
                             <div class="menu-all-pages-container">
                                 <ul class="menu">
                                     @foreach ($navPrograms as $np)
-                                        <li><a href="{{ route('programs.show', $np->slug) }}">{{ \Illuminate\Support\Str::limit($np->title, 28) }}</a></li>
+                                        <li><a href="{{ route('programs.show', $np->slug) }}">{{ $np->title }}</a></li>
                                     @endforeach
                                     <li><a href="{{ route('tuition.index') }}">Biaya &amp; Beasiswa</a></li>
                                     <li><a href="{{ route('login') }}">Portal Pengelola Prodi</a></li>

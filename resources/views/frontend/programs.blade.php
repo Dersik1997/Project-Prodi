@@ -51,6 +51,4 @@
             </div>
         </div>
     </section>
-
-    @include('frontend.partials.marquee')
 @endsection
