@@ -21,6 +21,8 @@ use App\Models\Research;
 use App\Models\TuitionPackage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -333,6 +335,70 @@ class FrontendController extends Controller
         return view('frontend.contact', compact('programs'));
     }
 
+    public function contactCaptcha(Request $request): Response
+    {
+        $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $code = '';
+        for ($i = 0; $i < 5; $i++) {
+            $code .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+        }
+
+        $request->session()->put([
+            'contact_captcha_hash' => Hash::make($code),
+            'contact_captcha_at' => now()->timestamp,
+        ]);
+
+        $width = 160;
+        $height = 48;
+        $img = imagecreatetruecolor($width, $height);
+        $bg = imagecolorallocate($img, 239, 246, 255);
+        imagefilledrectangle($img, 0, 0, $width, $height, $bg);
+
+        $lineBlue = imagecolorallocate($img, 144, 202, 249);
+        $dotBlue = imagecolorallocate($img, 33, 150, 243);
+        $dotGold = imagecolorallocate($img, 250, 204, 21);
+        $textColors = [
+            imagecolorallocate($img, 13, 71, 161),
+            imagecolorallocate($img, 25, 118, 210),
+            imagecolorallocate($img, 8, 25, 51),
+        ];
+
+        for ($i = 0; $i < 6; $i++) {
+            imageline($img, random_int(0, $width), random_int(0, $height), random_int(0, $width), random_int(0, $height), $lineBlue);
+        }
+        for ($i = 0; $i < 45; $i++) {
+            imagesetpixel($img, random_int(0, $width - 1), random_int(0, $height - 1), $i % 4 === 0 ? $dotGold : $dotBlue);
+        }
+
+        for ($i = 0; $i < 5; $i++) {
+            $charImg = imagecreatetruecolor(18, 24);
+            $charBg = imagecolorallocate($charImg, 239, 246, 255);
+            imagefilledrectangle($charImg, 0, 0, 18, 24, $charBg);
+            imagecolortransparent($charImg, $charBg);
+            $col = $textColors[$i % count($textColors)];
+            imagestring($charImg, 5, 4, 4, $code[$i], $col);
+
+            $scaled = imagescale($charImg, 26, 34, IMG_NEAREST_NEIGHBOUR);
+            $rotated = imagerotate($scaled, random_int(-14, 14), $charBg);
+            imagecopy($img, $rotated, 14 + ($i * 27), random_int(4, 10), 0, 0, imagesx($rotated), imagesy($rotated));
+
+            imagedestroy($charImg);
+            imagedestroy($scaled);
+            imagedestroy($rotated);
+        }
+
+        ob_start();
+        imagepng($img);
+        $pngData = (string) ob_get_clean();
+        imagedestroy($img);
+
+        return response($pngData, 200, [
+            'Content-Type' => 'image/png',
+            'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+            'Pragma' => 'no-cache',
+        ]);
+    }
+
     public function storeContact(Request $request): RedirectResponse
     {
         if ($request->filled('hp_field')) {
@@ -341,18 +407,41 @@ class FrontendController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150'],
-            'email' => ['required', 'email', 'max:150'],
-            'phone' => ['nullable', 'string', 'max:35'],
+            'email' => ['required', 'email:rfc', 'max:150'],
+            'phone' => ['nullable', 'string', 'regex:/^08[0-9]{8,13}$/'],
             'subject' => ['nullable', 'string', 'max:180'],
             'message' => ['required', 'string', 'max:3000'],
+            'captcha' => ['required', 'string', 'max:12'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'phone.regex' => 'Nomor Telepon / WhatsApp harus diawali 08 dan terdiri dari 10–15 digit angka (contoh: 081234567890).',
             'message.required' => 'Isi pesan atau pertanyaan wajib ditulis.',
+            'captcha.required' => 'Kode keamanan CAPTCHA wajib diisi.',
         ]);
 
+        $captchaHash = (string) $request->session()->pull('contact_captcha_hash', '');
+        $captchaAt = (int) $request->session()->pull('contact_captcha_at', 0);
+        $isFresh = $captchaAt > 0 && (now()->timestamp - $captchaAt) <= 900;
+        $captchaInput = strtoupper(trim($validated['captcha']));
+
+        if (!$isFresh || $captchaHash === '' || !Hash::check($captchaInput, $captchaHash)) {
+            return back()
+                ->withInput($request->except('captcha'))
+                ->withErrors(['captcha' => 'Kode keamanan CAPTCHA salah atau sudah kedaluwarsa. Silakan masukkan kode baru.']);
+        }
+
+        $sanitize = static fn (?string $val): ?string => $val === null
+            ? null
+            : trim((string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', strip_tags($val)));
+
         ContactMessage::create([
-            ...$validated,
+            'name' => (string) $sanitize($validated['name']),
+            'email' => trim(strtolower($validated['email'])),
+            'phone' => $sanitize($validated['phone'] ?? null),
+            'subject' => $sanitize($validated['subject'] ?? null),
+            'message' => (string) $sanitize($validated['message']),
             'status' => 'unread',
             'ip_address' => $request->ip(),
         ]);
@@ -385,7 +474,7 @@ class FrontendController extends Controller
             'status' => 'baru',
         ]);
 
-        return back()->with('success', 'Data konsultasi & minat pendaftaran Anda berhasil dikirim! Tim PMB Prodi TI UMMI akan segera menghubungi nomor Anda.');
+        return back()->with('success', 'Pertanyaan & konsultasi minat studi Anda berhasil dikirim! Tim Prodi TI UMMI akan segera menghubungi Anda. Untuk pendaftaran resmi, silakan kunjungi pmb.ummi.ac.id.');
     }
 
     public function search(Request $request): View

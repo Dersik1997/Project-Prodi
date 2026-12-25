@@ -60,8 +60,11 @@ Route::get('/biaya-pendidikan', [FrontendController::class, 'tuition'])->name('t
 Route::get('/faq', [FrontendController::class, 'faq'])->name('faq.index');
 
 Route::get('/kontak', [FrontendController::class, 'contact'])->name('contact.index');
+Route::get('/kontak/captcha', [FrontendController::class, 'contactCaptcha'])
+    ->middleware('throttle:30,1')
+    ->name('contact.captcha');
 Route::post('/kontak', [FrontendController::class, 'storeContact'])
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:5,1')
     ->name('contact.store');
 Route::post('/pendaftaran-minat', [FrontendController::class, 'storeAdmission'])
     ->middleware('throttle:10,1')

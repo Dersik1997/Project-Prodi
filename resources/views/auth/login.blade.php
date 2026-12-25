@@ -1,163 +1,175 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-bs-theme="light" data-bs-theme-radius="1.5">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login Portal Prodi — {{ $prodi->short_name }}</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/img/favicons/favicon-32x32.png') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Masuk Panel Kontrol — {{ $prodi->short_name }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/logo-prodi-ti.png') }}?v={{ filemtime(public_path('assets/img/logo-prodi-ti.png')) }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('assets/img/logo-prodi-ti.png') }}?v={{ filemtime(public_path('assets/img/logo-prodi-ti.png')) }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/img/logo-prodi-ti.png') }}?v={{ filemtime(public_path('assets/img/logo-prodi-ti.png')) }}">
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/fontawesome.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/dashboard.css') }}?v={{ filemtime(public_path('assets/css/dashboard.css')) }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tabler v1.6.1 CSS & Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+    <style>
+        :root {
+            --tblr-primary: #1976D2;
+            --tblr-primary-rgb: 25, 118, 210;
+            --tblr-font-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        body {
+            font-family: var(--tblr-font-sans-serif);
+            background: linear-gradient(135deg, #f8fafd 0%, #eff6ff 100%);
+        }
+        h1, h2, .brand-title {
+            font-family: 'Outfit', 'Inter', sans-serif;
+        }
+        .card-md {
+            border-radius: 14px;
+            border: 1px solid rgba(25, 118, 210, 0.12);
+            box-shadow: 0 12px 32px rgba(13, 71, 161, 0.08);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0D47A1 0%, #1976D2 60%, #2196f3 100%);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0D47A1 0%, #0D47A1 100%);
+        }
+        .form-control, .input-group-text {
+            border-radius: 8px;
+        }
+        .badge-accred {
+            background-color: rgba(250, 204, 21, 0.18);
+            color: #855e00;
+            border: 1px solid rgba(250, 204, 21, 0.65);
+        }
+    </style>
 </head>
-<body class="adm-body">
-    <div class="adm-login-wrap">
-        <!-- Left Academic Showcase -->
-        <div class="adm-login-Showcase" style="background-image: url('{{ asset('assets/img/hero/ummi-campus.jpg') }}');">
-            <div class="d-flex align-items-center justify-content-between">
-                <a href="{{ route('home') }}" class="d-inline-flex align-items-center gap-3 text-decoration-none">
-                    <img src="{{ asset('assets/img/logo-ummi.png') }}" alt="UMMI" style="height: 46px; width: auto;">
-                    <div class="text-white">
-                        <div class="fw-bold" style="font-size: 15px; letter-spacing: 0.02em;">TEKNIK INFORMATIKA</div>
-                        <div style="font-size: 12px; color: rgba(255,255,255,0.75);">Universitas Muhammadiyah Sukabumi</div>
+<body class="d-flex flex-column">
+    <div class="page page-center">
+        <div class="container container-normal py-4">
+            <div class="row align-items-center g-4">
+                <div class="col-lg">
+                    <div class="container-tight">
+                        <div class="text-center mb-4">
+                            <a href="{{ route('home') }}" class="navbar-brand navbar-brand-autodark text-decoration-none d-inline-flex align-items-center gap-3">
+                                <img src="{{ asset('assets/img/logo-prodi-ti.png') }}" alt="Teknik Informatika UMMI" style="width: 52px; height: 52px; object-fit: contain;">
+                                <div class="text-start lh-sm">
+                                    <div class="fw-bold fs-2 text-body brand-title" style="letter-spacing: 0.01em;">TEKNIK INFORMATIKA</div>
+                                    <div class="text-secondary small">Universitas Muhammadiyah Sukabumi</div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="card card-md">
+                            <div class="card-body">
+                                <h2 class="h2 text-center mb-1">Masuk ke Panel Kontrol</h2>
+                                <p class="text-secondary text-center small mb-4">
+                                    Portal Tata Kelola Akademik &amp; Publikasi {{ $prodi->short_name }}
+                                </p>
+
+                                @if (session('success'))
+                                    <div class="alert alert-success mb-3" role="alert">
+                                        <div class="d-flex align-items-center">
+                                            <i class="ti ti-check fs-2 me-2"></i>
+                                            <div>{{ session('success') }}</div>
+                                        </div>
+                                    </div>
+                                @endif
+
+                                @if ($errors->any())
+                                    <div class="alert alert-danger mb-3" role="alert">
+                                        <div class="d-flex align-items-center">
+                                            <i class="ti ti-alert-circle fs-2 me-2"></i>
+                                            <div>{{ $errors->first() }}</div>
+                                        </div>
+                                    </div>
+                                @endif
+
+                                <form action="{{ route('login.attempt') }}" method="POST" autocomplete="off">
+                                    @csrf
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label required">Email Institusi</label>
+                                        <div class="input-group input-group-flat">
+                                            <span class="input-group-text text-primary">
+                                                <i class="ti ti-mail"></i>
+                                            </span>
+                                            <input type="email" name="email" id="email" class="form-control"
+                                                   value="{{ old('email') }}" placeholder="informatika@ummi.ac.id" required autofocus autocomplete="username">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label required">Kata Sandi</label>
+                                        <div class="input-group input-group-flat">
+                                            <span class="input-group-text text-primary">
+                                                <i class="ti ti-lock"></i>
+                                            </span>
+                                            <input type="password" name="password" id="password" class="form-control"
+                                                   placeholder="Masukkan kata sandi" required autocomplete="current-password">
+                                            <span class="input-group-text">
+                                                <a href="#" class="link-secondary" title="Tampilkan kata sandi"
+                                                   onclick="togglePwd(); return false;">
+                                                    <i class="ti ti-eye" id="pwdIcon"></i>
+                                                </a>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <label class="form-check m-0">
+                                            <input type="checkbox" name="remember" value="1" class="form-check-input">
+                                            <span class="form-check-label small">Ingat sesi perangkat ini</span>
+                                        </label>
+                                        <a href="{{ route('home') }}" class="small fw-semibold text-primary text-decoration-none">
+                                            <i class="ti ti-arrow-left me-1"></i>Kembali ke Website
+                                        </a>
+                                    </div>
+
+                                    <div class="form-footer mt-3">
+                                        <button type="submit" class="btn btn-primary w-100 py-2">
+                                            <i class="ti ti-login me-2"></i>
+                                            Masuk ke Dashboard Prodi
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="text-center text-secondary mt-3 small">
+                            &copy; {{ date('Y') }} {{ $prodi->name }} — {{ $prodi->university }}
+                        </div>
                     </div>
-                </a>
-                <span class="px-3 py-1 rounded-pill fw-semibold" style="background: rgba(255,236,64,0.16); border: 1px solid rgba(255,236,64,0.45); color: #FFEC40; font-size: 12px;">
-                    Terakreditasi {{ $prodi->accreditation }}
-                </span>
-            </div>
-
-            <div class="adm-login-quote">
-                <div class="text-uppercase fw-bold" style="font-size: 11.5px; letter-spacing: 0.12em; color: #FFEC40;">
-                    SISTEM INFORMASI &amp; TATA KELOLA PRODI
-                </div>
-                <h1>Portal Kontrol Akademik, Tridharma &amp; Publikasi Resmi.</h1>
-                <p class="mb-4" style="color: rgba(255,255,255,0.82); font-size: 15px; line-height: 1.7;">
-                    Kelola data dosen, struktur kurikulum OBE, penelitian, pengabdian masyarakat, berita, dokumen akreditasi, serta layanan calon mahasiswa dalam satu ruang kerja terpadu.
-                </p>
-                <div class="d-flex flex-wrap gap-4 pt-3" style="border-top: 1px solid rgba(255,255,255,0.15);">
-                    <div>
-                        <div class="fw-bold fs-5 tabular-nums">{{ $prodi->code }}</div>
-                        <div style="font-size: 12px; color: rgba(255,255,255,0.7);">Kode PDDIKTI Prodi</div>
-                    </div>
-                    <div>
-                        <div class="fw-bold fs-5 tabular-nums">{{ number_format($prodi->stat_students) }}+</div>
-                        <div style="font-size: 12px; color: rgba(255,255,255,0.7);">Mahasiswa Aktif</div>
-                    </div>
-                    <div>
-                        <div class="fw-bold fs-5 tabular-nums">{{ $prodi->faculty }}</div>
-                        <div style="font-size: 12px; color: rgba(255,255,255,0.7);">Unit Fakultas</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="d-flex align-items-center justify-content-between" style="font-size: 12.5px; color: rgba(255,255,255,0.68);">
-                <span>{{ $prodi->address }}, {{ $prodi->city }}</span>
-                <a href="{{ route('home') }}" class="text-white text-decoration-none fw-semibold">
-                    <i class="fa-regular fa-arrow-left me-1"></i> Kembali ke Beranda Publik
-                </a>
-            </div>
-        </div>
-
-        <!-- Right Login Form -->
-        <div class="adm-login-panel">
-            <div class="mb-4">
-                <a href="{{ route('home') }}" class="d-inline-block mb-3">
-                    <img src="{{ asset('assets/img/logo-ti-ummi.png') }}" alt="Teknik Informatika UMMI" style="height: 46px; width: auto;">
-                </a>
-                <div class="adm-page-kicker">AUTENTIKASI PENGELOLA</div>
-                <h2 class="adm-page-title" style="font-size: 25px;">Masuk ke Panel Kontrol</h2>
-                <p class="adm-page-desc">Gunakan akun resmi pengelola Program Studi Teknik Informatika UMMI.</p>
-            </div>
-
-            @if (session('success'))
-                <div class="adm-alert adm-alert-success">
-                    <span><i class="fa-solid fa-circle-check me-2"></i>{{ session('success') }}</span>
-                </div>
-            @endif
-
-            @if ($errors->any())
-                <div class="adm-alert adm-alert-error">
-                    <span><i class="fa-solid fa-triangle-exclamation me-2"></i>{{ $errors->first() }}</span>
-                </div>
-            @endif
-
-            <form action="{{ route('login.attempt') }}" method="POST" class="mb-4">
-                @csrf
-                <div class="mb-3">
-                    <label for="email" class="adm-label">Email Institusi <span class="req">*</span></label>
-                    <input type="email" name="email" id="email" class="adm-input" value="{{ old('email', 'admin@ti.ummi.ac.id') }}" placeholder="nama@ti.ummi.ac.id" required autofocus>
-                </div>
-
-                <div class="mb-3">
-                    <label for="password" class="adm-label">Kata Sandi <span class="req">*</span></label>
-                    <div class="position-relative">
-                        <input type="password" name="password" id="password" class="adm-input pe-5" value="password" placeholder="Masukkan kata sandi" required>
-                        <button type="button" onclick="togglePwd()" class="btn btn-sm position-absolute end-0 top-50 translate-middle-y me-1 text-secondary" aria-label="Tampilkan sandi">
-                            <i class="fa-regular fa-eye" id="pwdIcon"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="d-flex align-items-center justify-content-between mb-4">
-                    <label class="d-inline-flex align-items-center gap-2" style="font-size: 13px; color: var(--adm-text-secondary); cursor: pointer;">
-                        <input type="checkbox" name="remember" value="1" class="form-check-input m-0">
-                        Ingat sesi perangkat ini
-                    </label>
-                    <a href="{{ route('home') }}" class="text-decoration-none" style="font-size: 13px; color: var(--adm-blue); font-weight: 600;">
-                        Lihat Website
-                    </a>
                 </div>
 
-                <button type="submit" class="btn-ummi w-100 py-2" style="font-size: 14px;">
-                    <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Dashboard Prodi
-                </button>
-            </form>
-
-            <div class="pt-3" style="border-top: 1px solid var(--adm-border-subtle);">
-                <div class="fw-semibold mb-2" style="font-size: 11.5px; color: var(--adm-text-muted); text-transform: uppercase; letter-spacing: 0.05em;">
-                    Akses Cepat Akun Peran (Sandi: password)
-                </div>
-                <div class="row g-2">
-                    <div class="col-4">
-                        <button type="button" class="adm-role-chip w-100" onclick="fillAccount('admin@ti.ummi.ac.id')">
-                            <div class="fw-bold text-dark">Superadmin</div>
-                            <div class="text-muted" style="font-size: 11px;">Admin Prodi</div>
-                        </button>
-                    </div>
-                    <div class="col-4">
-                        <button type="button" class="adm-role-chip w-100" onclick="fillAccount('kaprodi@ti.ummi.ac.id')">
-                            <div class="fw-bold text-dark">Kaprodi</div>
-                            <div class="text-muted" style="font-size: 11px;">Pimpinan</div>
-                        </button>
-                    </div>
-                    <div class="col-4">
-                        <button type="button" class="adm-role-chip w-100" onclick="fillAccount('dosen@ti.ummi.ac.id')">
-                            <div class="fw-bold text-dark">Dosen</div>
-                            <div class="text-muted" style="font-size: 11px;">Editor Riset</div>
-                        </button>
-                    </div>
+                <div class="col-lg d-none d-lg-block text-center">
+                    <img src="{{ asset('assets/img/sign-in.png') }}" class="d-block mx-auto img-fluid" style="max-height: 460px; object-fit: contain;" alt="Ilustrasi Login Panel Prodi">
                 </div>
             </div>
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/js/tabler.min.js"></script>
     <script>
-        function fillAccount(email) {
-            document.getElementById('email').value = email;
-            document.getElementById('password').value = 'password';
-        }
         function togglePwd() {
             const input = document.getElementById('password');
             const icon = document.getElementById('pwdIcon');
             if (input.type === 'password') {
                 input.type = 'text';
-                icon.className = 'fa-regular fa-eye-slash';
+                icon.className = 'ti ti-eye-off';
             } else {
                 input.type = 'password';
-                icon.className = 'fa-regular fa-eye';
+                icon.className = 'ti ti-eye';
             }
         }
     </script>

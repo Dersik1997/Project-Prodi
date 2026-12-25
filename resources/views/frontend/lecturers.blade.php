@@ -30,14 +30,21 @@
                                 <a href="{{ route('lecturers.show', $lec->slug) }}">
                                     <img src="{{ $lec->photo_url }}" alt="{{ $lec->name }}">
                                 </a>
+                                <span class="instr-role-badge {{ $lec->is_structural ? 'is-structural' : '' }}">
+                                    {{ $lec->display_position }}
+                                </span>
                             </div>
                             <div class="box-content">
                                 <a href="{{ route('lecturers.show', $lec->slug) }}" class="card-icon"><i class="fa-light fa-angle-right"></i></a>
                                 <div class="media-body">
                                     <h3 class="box-title"><a href="{{ route('lecturers.show', $lec->slug) }}">{{ $lec->name }}</a></h3>
-                                    <span class="instr-desig">{{ $lec->display_position }}</span>
                                     @if ($lec->nidn)
-                                        <div class="text-muted mt-1" style="font-size: 12px;">NIDN: {{ $lec->nidn }}</div>
+                                        <div class="instr-nidn">NIDN: {{ $lec->nidn }}</div>
+                                    @endif
+                                    @if ($lec->functional_position)
+                                        <span class="instr-jafung-pill jafung-{{ \Illuminate\Support\Str::slug($lec->functional_position) }}">
+                                            {{ $lec->functional_position }}
+                                        </span>
                                     @endif
                                 </div>
                                 <div class="th-social style3">

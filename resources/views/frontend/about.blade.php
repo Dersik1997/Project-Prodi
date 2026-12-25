@@ -19,14 +19,14 @@
                             </div>
                             <div class="about-feature-wrapp mt-4">
                                 <div class="about-feature">
-                                    <span class="box-icon"><img src="{{ asset('assets/img/icon/ab-users.svg') }}" alt="icon"></span>
+                                    <span class="box-icon"><img src="{{ asset('assets/img/icon/hat.svg') }}" alt="Gelar Lulusan"></span>
                                     <div class="box-content">
                                         <h3 class="box-title">Gelar Lulusan: {{ $prodi->degree }}</h3>
                                         <p class="box-text">Kode PDDIKTI {{ $prodi->code }} &bull; {{ $prodi->faculty }}.</p>
                                     </div>
                                 </div>
                                 <div class="about-feature">
-                                    <span class="box-icon"><img src="{{ asset('assets/img/icon/library.svg') }}" alt="icon"></span>
+                                    <span class="box-icon"><img src="{{ asset('assets/img/icon/ab-message.svg') }}" alt="Akreditasi"></span>
                                     <div class="box-content">
                                         <h3 class="box-title">Akreditasi {{ $prodi->accreditation }}</h3>
                                         <p class="box-text">{{ $prodi->accreditation_number }}</p>

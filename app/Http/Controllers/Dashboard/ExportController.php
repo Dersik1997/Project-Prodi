@@ -30,10 +30,10 @@ class ExportController extends Controller
             ->latest()
             ->get();
 
-        ActivityLog::record('export', 'Peminat PMB', "Mengunduh rekap data peminat PMB ({$rows->count()} baris).");
+        ActivityLog::record('export', 'Pertanyaan Calon Mahasiswa', "Mengunduh rekap pertanyaan calon mahasiswa ({$rows->count()} baris).");
 
         return $this->streamCsv(
-            'rekap-peminat-pmb-ti-ummi-' . date('Ymd-His') . '.csv',
+            'rekap-pertanyaan-calon-mahasiswa-ti-ummi-' . date('Ymd-His') . '.csv',
             ['No', 'Tanggal Masuk', 'Nama Lengkap', 'No. WhatsApp', 'Email', 'Asal Sekolah/Instansi', 'Kota/Kabupaten', 'Minat Konsentrasi', 'Pesan/Pertanyaan', 'Status Tindak Lanjut'],
             $rows->values()->map(fn (AdmissionInquiry $r, int $i) => [
                 $i + 1,

@@ -83,7 +83,22 @@
                                     <input type="text" class="form-control" name="name" value="{{ old('name') }}" placeholder="Nama Lengkap*" required>
                                 </div>
                                 <div class="form-group style-border col-md-6">
-                                    <input type="text" class="form-control" name="phone" value="{{ old('phone') }}" placeholder="No. Telepon / WhatsApp">
+                                    <input type="tel"
+                                           inputmode="numeric"
+                                           class="form-control"
+                                           name="phone"
+                                           value="{{ old('phone') }}"
+                                           placeholder="Nomor WhatsApp (08xxxxxxxxxx)"
+                                           pattern="08[0-9]{8,13}"
+                                           minlength="10"
+                                           maxlength="15"
+                                           title="Nomor WhatsApp harus diawali 08 dan terdiri dari 10–15 digit angka."
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                                    @error('phone')
+                                        <div class="text-danger mt-1 fw-semibold" style="font-size: 12.5px;">
+                                            <i class="fa-solid fa-circle-exclamation me-1"></i>{{ $message }}
+                                        </div>
+                                    @enderror
                                 </div>
                                 <div class="form-group style-border col-12">
                                     <input type="email" class="form-control" name="email" value="{{ old('email') }}" placeholder="Alamat Email*" required>
@@ -99,6 +114,40 @@
                                 </div>
                                 <div class="form-group style-border col-12">
                                     <textarea name="message" cols="30" rows="4" class="form-control" placeholder="Tulis pesan atau pertanyaan Anda*" required>{{ old('message') }}</textarea>
+                                </div>
+                                <div class="form-group col-12">
+                                    <div class="p-3 rounded-3 border" style="background-color: #EFF6FF; border-color: #90CAF9 !important;">
+                                        <label for="contactCaptchaInput" class="d-block fw-semibold mb-2" style="font-size: 13.5px; color: #0D47A1;">
+                                            <i class="fa-solid fa-shield-halved me-1"></i> Verifikasi Keamanan (CAPTCHA)*
+                                        </label>
+                                        <div class="d-flex flex-wrap align-items-center gap-2">
+                                            <img src="{{ route('contact.captcha') }}?t={{ now()->timestamp }}"
+                                                 id="contactCaptchaImg"
+                                                 alt="Kode Keamanan CAPTCHA"
+                                                 style="height: 48px; width: 160px; border-radius: 8px; border: 1px solid #90CAF9; background: #EFF6FF; object-fit: contain;">
+                                            <button type="button"
+                                                    onclick="refreshContactCaptcha()"
+                                                    class="th-btn style-border1 px-3"
+                                                    style="height: 48px; padding: 0 14px;"
+                                                    title="Ganti kode CAPTCHA">
+                                                <i class="fa-solid fa-rotate-right"></i>
+                                            </button>
+                                            <input type="text"
+                                                   id="contactCaptchaInput"
+                                                   name="captcha"
+                                                   class="form-control flex-grow-1"
+                                                   style="min-width: 170px; height: 48px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700;"
+                                                   placeholder="Ketik kode yang tampil*"
+                                                   maxlength="8"
+                                                   autocomplete="off"
+                                                   required>
+                                        </div>
+                                        @error('captcha')
+                                            <div class="text-danger mt-2 fw-semibold" style="font-size: 12.5px;">
+                                                <i class="fa-solid fa-circle-exclamation me-1"></i>{{ $message }}
+                                            </div>
+                                        @enderror
+                                    </div>
                                 </div>
                                 <div class="form-btn col-12 mt-15">
                                     <button type="submit" class="th-btn">Kirim Pesan Resmi</button>
@@ -116,3 +165,19 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+    function refreshContactCaptcha() {
+        var img = document.getElementById('contactCaptchaImg');
+        var input = document.getElementById('contactCaptchaInput');
+        if (img) {
+            img.src = '{{ route('contact.captcha') }}?t=' + Date.now();
+        }
+        if (input) {
+            input.value = '';
+            input.focus();
+        }
+    }
+</script>
+@endpush

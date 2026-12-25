@@ -3,7 +3,7 @@
         <img src="{{ asset('assets/img/breadcrumb/breadcumb-banner.png') }}" alt="bg-banner">
     </div>
     <div class="breadcumb-shape">
-        <img src="{{ asset('assets/img/shape/triangle-light.png') }}" alt="shape" class="jump">
+        <img src="{{ asset('assets/img/shape/triangle-light.svg') }}" alt="shape" class="jump">
     </div>
     <div class="container th-container4">
         <div class="row">

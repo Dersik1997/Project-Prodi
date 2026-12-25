@@ -23,8 +23,9 @@
     <meta name="twitter:description" content="@yield('meta_description', $prodi->short_description)">
     <meta name="twitter:image" content="@yield('meta_image', asset('assets/img/hero/ummi-campus.jpg'))">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/img/favicons/favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/img/favicons/favicon-16x16.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/logo-prodi-ti.png') }}?v={{ filemtime(public_path('assets/img/logo-prodi-ti.png')) }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('assets/img/logo-prodi-ti.png') }}?v={{ filemtime(public_path('assets/img/logo-prodi-ti.png')) }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/img/logo-prodi-ti.png') }}?v={{ filemtime(public_path('assets/img/logo-prodi-ti.png')) }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -280,7 +281,7 @@
                                         </a>
                                     </div>
                                     <div class="header-button d-none d-sm-block">
-                                        <a href="{{ route('contact.index') }}" class="th-btn">
+                                        <a href="http://pmb.ummi.ac.id/" target="_blank" rel="noopener" class="th-btn">
                                             Daftar PMB
                                             <img src="{{ asset('assets/img/icon/right-icon.svg') }}" class="th-arrow" alt="icon">
                                         </a>
@@ -521,7 +522,7 @@
                     <div class="row">
                         <div class="form-group col-12">
                             <label>Email Institusi</label>
-                            <input type="email" class="form-control" name="email" placeholder="admin@ti.ummi.ac.id" required>
+                            <input type="email" class="form-control" name="email" placeholder="informatika@ummi.ac.id" required>
                         </div>
                         <div class="form-group col-12">
                             <label>Kata Sandi</label>

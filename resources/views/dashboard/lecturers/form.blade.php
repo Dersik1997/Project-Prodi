@@ -39,7 +39,7 @@
                                 <input type="text" name="nip" class="adm-input" value="{{ old('nip', $lecturer->nip) }}">
                             </div>
                             <div class="col-md-4">
-                                <label class="adm-label">Jabatan Fungsional</label>
+                                <label class="adm-label">Jabatan Fungsional (Jafung)</label>
                                 <select name="functional_position" class="adm-select">
                                     <option value="">-- Pilih Jafung --</option>
                                     @foreach (['Guru Besar', 'Lektor Kepala', 'Lektor', 'Asisten Ahli', 'Tenaga Pengajar'] as $jf)
@@ -48,8 +48,16 @@
                                 </select>
                             </div>
                             <div class="col-md-4">
-                                <label class="adm-label">Jabatan Struktural (Jika Ada)</label>
-                                <input type="text" name="structural_position" class="adm-input" value="{{ old('structural_position', $lecturer->structural_position) }}" placeholder="Contoh: Ketua Program Studi">
+                                <label class="adm-label">Status Kepegawaian <span class="req">*</span></label>
+                                <select name="employment_status" class="adm-select" required>
+                                    @foreach (['Dosen Tetap', 'Dosen Kontrak', 'Laboran'] as $st)
+                                        <option value="{{ $st }}" {{ old('employment_status', $lecturer->employment_status ?: 'Dosen Tetap') === $st ? 'selected' : '' }}>{{ $st }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="adm-label">Jabatan Struktural (Opsional)</label>
+                                <input type="text" name="structural_position" class="adm-input" value="{{ old('structural_position', $lecturer->structural_position) }}" placeholder="Contoh: Ketua Prodi / Sekretaris Prodi">
                             </div>
                             <div class="col-md-6">
                                 <label class="adm-label">Bidang Keahlian Utama</label>

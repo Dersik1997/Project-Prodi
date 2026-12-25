@@ -97,7 +97,7 @@ class InboxController extends Controller
         ]);
 
         $admission->update($validated);
-        ActivityLog::record('status', 'Peminat PMB', "Memperbarui tindak lanjut calon mahasiswa {$admission->full_name} ({$validated['status']}).", $admission->full_name);
+        ActivityLog::record('status', 'Pertanyaan Calon Mahasiswa', "Memperbarui tindak lanjut pertanyaan {$admission->full_name} ({$validated['status']}).", $admission->full_name);
 
         return back()->with('success', "Status tindak lanjut {$admission->full_name} berhasil diperbarui.");
     }
@@ -107,8 +107,8 @@ class InboxController extends Controller
         $name = $admission->full_name;
         $admission->delete();
 
-        ActivityLog::record('delete', 'Peminat PMB', "Menghapus data peminat PMB {$name}.", $name);
+        ActivityLog::record('delete', 'Pertanyaan Calon Mahasiswa', "Menghapus pertanyaan calon mahasiswa {$name}.", $name);
 
-        return back()->with('success', 'Data peminat PMB berhasil dihapus.');
+        return back()->with('success', 'Data pertanyaan calon mahasiswa berhasil dihapus.');
     }
 }

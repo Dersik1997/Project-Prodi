@@ -61,16 +61,40 @@ class ProdiSystemTest extends TestCase
 
     public function test_public_forms_and_document_download_work_end_to_end(): void
     {
+        // Reject contact submission without valid CAPTCHA
         $this->post(route('contact.store'), [
-            'name' => 'Penguji Sistem',
+            'name' => 'Penguji Bot',
+            'email' => 'bot@example.com',
+            'message' => 'Spam',
+            'captcha' => 'WRONG',
+        ])->assertSessionHasErrors('captcha');
+
+        // Reject invalid phone format (must start with 08 and be 10-15 digits)
+        $this->post(route('contact.store'), [
+            'name' => 'Penguji Format',
+            'email' => 'format@example.com',
+            'phone' => '62812345',
+            'message' => 'Tes format nomor',
+            'captcha' => 'ABC23',
+        ])->assertSessionHasErrors('phone');
+
+        // Valid CAPTCHA & XSS sanitization
+        $this->withSession([
+            'contact_captcha_hash' => \Illuminate\Support\Facades\Hash::make('ABC23'),
+            'contact_captcha_at' => now()->timestamp,
+        ])->post(route('contact.store'), [
+            'name' => '<script>alert(1)</script>Penguji Sistem',
             'email' => 'penguji@example.com',
             'phone' => '08123456789',
             'subject' => 'Pertanyaan Kurikulum',
-            'message' => 'Mohon info pendaftaran mahasiswa baru.',
+            'message' => '<b>Mohon</b> info pendaftaran mahasiswa baru.',
+            'captcha' => 'abc23',
         ])->assertRedirect();
 
         $this->assertDatabaseHas('contact_messages', [
+            'name' => 'alert(1)Penguji Sistem',
             'email' => 'penguji@example.com',
+            'message' => 'Mohon info pendaftaran mahasiswa baru.',
             'status' => 'unread',
         ]);
 
@@ -113,11 +137,11 @@ class ProdiSystemTest extends TestCase
 
         // Login via AuthController
         $this->post(route('login.attempt'), [
-            'email' => 'admin@ti.ummi.ac.id',
-            'password' => 'password',
+            'email' => 'informatika@ummi.ac.id',
+            'password' => 'TI@ummi1306',
         ])->assertRedirect(route('dashboard.index'));
 
-        $admin = User::where('email', 'admin@ti.ummi.ac.id')->firstOrFail();
+        $admin = User::where('email', 'informatika@ummi.ac.id')->firstOrFail();
         $this->actingAs($admin);
 
         $dashboardIndexPages = [

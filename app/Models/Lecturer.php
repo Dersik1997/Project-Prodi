@@ -46,6 +46,6 @@ class Lecturer extends Model
             return $this->structural_position;
         }
 
-        return $this->functional_position ?: ($this->expertise ?: 'Dosen Tetap Teknik Informatika');
+        return $this->employment_status ?: 'Dosen Tetap';
     }
 }

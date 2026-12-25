@@ -108,6 +108,7 @@ class LecturerController extends Controller
             'name' => ['required', 'string', 'max:180'],
             'structural_position' => ['nullable', 'string', 'max:150'],
             'functional_position' => ['nullable', 'string', 'max:100'],
+            'employment_status' => ['required', 'string', 'in:Dosen Tetap,Dosen Kontrak,Laboran'],
             'expertise' => ['nullable', 'string', 'max:200'],
             'education' => ['nullable', 'string', 'max:220'],
             'email' => ['nullable', 'email', 'max:150'],

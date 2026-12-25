@@ -82,7 +82,7 @@
                     <span class="adm-kpi-icon"><i class="fa-solid fa-inbox-in"></i></span>
                 </div>
                 <div class="adm-kpi-foot">
-                    <span>{{ $metrics['unread_messages'] }} Pesan &bull; {{ $metrics['new_admissions'] }} Minat PMB</span>
+                    <span>{{ $metrics['unread_messages'] }} Pesan &bull; {{ $metrics['new_admissions'] }} Pertanyaan Masuk</span>
                     <a href="{{ route('dashboard.messages.index') }}" class="adm-kpi-link">Tindak Lanjut &rarr;</a>
                 </div>
             </div>
@@ -180,7 +180,7 @@
         </div>
     </div>
 
-    <!-- Baris 3: Kotak Masuk & Peminat PMB Terbaru -->
+    <!-- Baris 3: Kotak Masuk & Pertanyaan Calon Mahasiswa Terbaru -->
     <div class="row g-3 mb-4">
         <div class="col-xl-6">
             <div class="adm-card h-100">
@@ -235,17 +235,17 @@
             <div class="adm-card h-100">
                 <div class="adm-card-head">
                     <div>
-                        <h2 class="adm-card-title">Konsultasi &amp; Peminat PMB</h2>
-                        <p class="adm-card-sub">Calon mahasiswa baru yang mengirimkan minat pendaftaran.</p>
+                        <h2 class="adm-card-title">Pertanyaan Calon Mahasiswa</h2>
+                        <p class="adm-card-sub">Konsultasi minat studi calon mahasiswa sebelum diarahkan ke pmb.ummi.ac.id.</p>
                     </div>
-                    <a href="{{ route('dashboard.admissions.index') }}" class="btn-ummi-outline btn-ummi-sm">Kelola PMB</a>
+                    <a href="{{ route('dashboard.admissions.index') }}" class="btn-ummi-outline btn-ummi-sm">Kelola Pertanyaan</a>
                 </div>
                 <div class="adm-table-wrap">
                     <table class="adm-table">
                         <thead>
                             <tr>
                                 <th>Calon Mahasiswa</th>
-                                <th>Minat Konsentrasi</th>
+                                <th>Topik / Minat Studi</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
@@ -263,14 +263,14 @@
                                         @elseif ($adm->status === 'dihubungi')
                                             <span class="adm-badge adm-badge-amber">Dihubungi</span>
                                         @elseif ($adm->status === 'terdaftar')
-                                            <span class="adm-badge adm-badge-emerald">Terdaftar</span>
+                                            <span class="adm-badge adm-badge-emerald">Diarahkan ke PMB</span>
                                         @else
                                             <span class="adm-badge adm-badge-muted">Arsip</span>
                                         @endif
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="3" class="text-center text-muted py-4">Belum ada data peminat PMB.</td></tr>
+                                <tr><td colspan="3" class="text-center text-muted py-4">Belum ada pertanyaan calon mahasiswa.</td></tr>
                             @endforelse
                         </tbody>
                     </table>

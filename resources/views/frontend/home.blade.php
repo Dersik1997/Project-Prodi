@@ -170,14 +170,14 @@
                             </div>
                             <div class="about-feature-box">
                                 <div class="about-feature wow fadeInUp" data-wow-delay=".3s">
-                                    <span class="box-icon"><img src="{{ asset('assets/img/icon/ab-users.svg') }}" alt="icon"></span>
+                                    <span class="box-icon"><img src="{{ asset('assets/img/icon/ab-message.svg') }}" alt="Akreditasi"></span>
                                     <div class="box-content">
                                         <h3 class="box-title">Akreditasi {{ $prodi->accreditation }}</h3>
                                         <p class="box-text">{{ $prodi->accreditation_number ?: 'Terakreditasi resmi LAM INFOKOM dengan penjaminan mutu berkelanjutan.' }}</p>
                                     </div>
                                 </div>
                                 <div class="about-feature wow fadeInUp" data-wow-delay=".4s">
-                                    <span class="box-icon"><img src="{{ asset('assets/img/icon/ab-message.svg') }}" alt="icon"></span>
+                                    <span class="box-icon"><i class="fa-solid fa-bullseye" style="font-size: 28px;"></i></span>
                                     <div class="box-content">
                                         <h3 class="box-title">Visi Keilmuan Unggul</h3>
                                         <p class="box-text">{{ \Illuminate\Support\Str::limit($prodi->vision, 145) }}</p>
@@ -539,8 +539,8 @@
                             </div>
                         </div>
                         <div class="apply-stadum-action th-btn-wrap wow fadeInUp" data-wow-delay=".10s">
-                            <a href="{{ route('contact.index') }}" class="th-btn th-icon white-hover">
-                                Informasi Pendaftaran
+                            <a href="http://pmb.ummi.ac.id/" target="_blank" rel="noopener" class="th-btn th-icon white-hover">
+                                Daftar PMB UMMI
                             </a>
                         </div>
                     </div>
