@@ -597,29 +597,48 @@
             }
         }
 
+        function clearGoogTransCookies() {
+            var host = window.location.hostname;
+            var parts = host.split('.');
+            var domains = [''];
+            for (var i = 0; i < parts.length; i++) {
+                var d = parts.slice(i).join('.');
+                if (d) {
+                    domains.push(d);
+                    domains.push('.' + d);
+                }
+            }
+            domains.forEach(function (dom) {
+                var domainAttr = dom ? '; domain=' + dom : '';
+                document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0' + domainAttr;
+            });
+        }
+
         function setSiteLanguage(lang) {
             var host = window.location.hostname;
+            clearGoogTransCookies();
+
             if (lang === 'en') {
                 document.cookie = 'googtrans=/id/en; path=/';
                 if (host && host !== 'localhost') {
-                    document.cookie = 'googtrans=/id/en; path=/; domain=' + host;
+                    document.cookie = 'googtrans=/id/en; path=/; domain=.' + host;
                 }
-            } else {
-                document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-                document.cookie = 'googtrans=/id/id; path=/';
-                if (host && host !== 'localhost') {
-                    document.cookie = 'googtrans=; path=/; domain=' + host + '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                updateLangButtons('en');
+                var select = document.querySelector('.goog-te-combo');
+                if (select) {
+                    select.value = 'en';
+                    select.dispatchEvent(new Event('change'));
+                } else {
+                    window.location.reload();
                 }
+                return;
             }
-            updateLangButtons(lang);
 
-            var select = document.querySelector('.goog-te-combo');
-            if (select && lang === 'en') {
-                select.value = 'en';
-                select.dispatchEvent(new Event('change'));
-            } else {
-                window.location.reload();
+            updateLangButtons('id');
+            if (window.location.hash && window.location.hash.indexOf('googtrans') !== -1) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
             }
+            window.location.reload();
         }
 
         function googleTranslateElementInit() {
